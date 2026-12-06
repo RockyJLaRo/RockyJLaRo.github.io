@@ -68,4 +68,177 @@
 window.OutfiterNewAssets = [
     // ---- add new blocks below this line ----
 
+    {
+        type: 'outfit',
+        id: 236,
+        name: 'Omega_Knight',
+        addons: 'both',
+        female: true,
+        can_ride_mount: true,
+    },
+    {
+        type: 'creature',
+        id: 788,
+        name: 'Banner\'s_Nemesis',
+    },
+    {
+        type: 'creature',
+        id: 789,
+        name: 'Captain_Banner',
+        colourisable: true,
+        addons: 'both',
+    },
+    {
+        type: 'creature',
+        id: 790,
+        name: 'Giant_Rat',
+    },
+    {
+        type: 'creature',
+        id: 791,
+        name: 'Greater_Greed',
+        standing_frames: 8,
+    },
+    {
+        type: 'creature',
+        id: 792,
+        name: 'Greed_Elemental',
+        standing_frames: 8,
+    },
+    {
+        type: 'creature',
+        id: 793,
+        name: 'Greed_Tentacle',
+    },
+    {
+        type: 'creature',
+        id: 794,
+        name: 'Greedcarrier_Rat',
+    },
+    {
+        type: 'creature',
+        id: 795,
+        name: 'Greedweaver',
+        standing_frames: 8,
+    },
+    {
+        type: 'creature',
+        id: 796,
+        name: 'Hoarder_Rat',
+    },
+    {
+        type: 'creature',
+        id: 797,
+        name: 'Omega_Bastion',
+        colourisable: true,
+        addons: 'both',
+    },
+    {
+        type: 'creature',
+        id: 798,
+        name: 'Omega_Battler',
+        colourisable: true,
+        addons: 'both',
+    },
+    {
+        type: 'creature',
+        id: 799,
+        name: 'Omega_Moonbreaker',
+        colourisable: true,
+        addons: 'both',
+    },
+    {
+        type: 'creature',
+        id: 800,
+        name: 'Onyx_Beast',
+    },
+    {
+        type: 'creature',
+        id: 801,
+        name: 'Ratasha',
+    },
+    {
+        type: 'creature',
+        id: 802,
+        name: 'Rattila',
+    },
+    {
+        type: 'creature',
+        id: 803,
+        name: 'The_Greedking',
+        standing_frames: 8,
+    },
+    {
+        type: 'mount',
+        id: 263,
+        name: 'Blue_Party_Hat_Horse',
+    },
+    {
+        type: 'mount',
+        id: 264,
+        name: 'Blue_Party_Hat_Tarantula',
+        standing_frames: 8,
+    },
+    {
+        type: 'mount',
+        id: 265,
+        name: 'Green_Party_Hat_Horse',
+    },
+    {
+        type: 'mount',
+        id: 266,
+        name: 'Green_Party_Hat_Tarantula',
+        standing_frames: 8,
+    },
+    {
+        type: 'mount',
+        id: 267,
+        name: 'Luxury_Ratmobile',
+        colourisable: true,
+    },
+    {
+        type: 'mount',
+        id: 268,
+        name: 'Pink_Party_Hat_Horse',
+    },
+    {
+        type: 'mount',
+        id: 269,
+        name: 'Pink_Party_Hat_Tarantula',
+        standing_frames: 8,
+    },
+    {
+        type: 'mount',
+        id: 270,
+        name: 'Prestigious_Ratmobile',
+        colourisable: true,
+    },
+    {
+        type: 'mount',
+        id: 271,
+        name: 'Red_Party_Hat_Horse',
+    },
+    {
+        type: 'mount',
+        id: 272,
+        name: 'Red_Party_Hat_Tarantula',
+        standing_frames: 8,
+    },
+    {
+        type: 'mount',
+        id: 273,
+        name: 'Stylish_Ratmobile',
+        colourisable: true,
+    },
+    {
+        type: 'mount',
+        id: 274,
+        name: 'Yellow_Party_Hat_Horse',
+    },
+    {
+        type: 'mount',
+        id: 275,
+        name: 'Yellow_Party_Hat_Tarantula',
+        standing_frames: 8,
+    },
 ];
