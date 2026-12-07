@@ -315,15 +315,15 @@ Playwright 1.65.2), after `rm -rf node_modules && npm ci`:
 | `npm run validate` | 0 errors, 1 warning (Vampiric_Essence, section 6) |
 | `npm run build:check` | builds (version 2.0.0, build `dad5a74764db`); vendor/jquery.min.js up to date |
 | `npm run test:unit` | **66/66 passed** (add-asset 12, asset rules 7, build 19, production comparison 6, checker 16, sprite pages 6) |
-| `npm run test:e2e` | **192/192 passed** in 2.3 min (standalone page with jQuery 3.8.0) |
+| `npm run test:e2e` | **192/192 passed** in 2.5 min (standalone page with jQuery 3.8.0) |
 | `npm test` (all of the above) | passed, 2.5 min |
-| Browser suite with jQuery 3.6.4, 3.7.1 and 4.1.0 (`OUTFITTER_JQUERY_FILE`) | running for this version (the previous version passed 181/181 with each of 3.6.4, 3.7.1, 3.8.0, 4.1.0) |
+| Browser suite with jQuery 3.6.4, 3.7.1 and 4.1.0 (`OUTFITTER_JQUERY_FILE`) | **192/192 passed** with each (3.8.0: the default run above) |
 | `npm run compare:production -- tests/legacy/MediaWiki-Outfiter.js` (the live script) | no item or setting lost or changed (section 8) |
 | `npm run compare:production` against the original's `js/outfitter.js` and `js/outfitter-assets.js`, and against the first commit | original: no differences; first commit: the corrections listed in section 6 |
 | Update page in the browser vs `npm run build` | script, stylesheet and the three templates byte-for-byte the same |
 | Templates made from the live script's lists vs the live templates | the same, apart from the two fixes (section 7) |
 | `access-control-allow-origin` of GitHub Pages (needed by the sprite page tool) | `*` |
-| Folder copied alone (outside the repository), `npm ci && npm test` | to be repeated for this version (the previous version passed: 58 unit + 145 browser tests, the tests that compare with the original skipped as designed) |
+| Folder exported alone from the commit (`git archive`, outside the repository), `npm ci && npm test` | passed: 64 unit + 156 browser tests; the 2 + 36 tests that compare with the original were skipped as designed |
 
 The browser tests (`tests/e2e/`):
 
