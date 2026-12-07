@@ -117,9 +117,10 @@
         // ---------------------------------------------------------------------
         // Stylesheet
         // ---------------------------------------------------------------------
-        // MediaWiki:Outfiter.css / outfitter.css set --outfiter-css-build on
-        // #outfiter_container. If it is not this script's version, the stylesheet
-        // built into the script is used (added once, after all other styles).
+        // MediaWiki:Outfiter.css sets --outfiter-css-build on #outfiter_container.
+        // If it is not this script's version, the stylesheet built into the script
+        // is used (added once, after all other styles). The other version's rules
+        // do not reach this Outfitter: they are limited to their own build class.
         ensure_styles = function (element) {
             var found = window.getComputedStyle ? trim(window.getComputedStyle(element).getPropertyValue('--outfiter-css-build')) : '';
             if (found === BUILD.css_build) { return 'stylesheet'; }
@@ -216,9 +217,13 @@
                 done([], [page + ' could not be loaded (HTTP ' + (xhr && xhr.status) + '). Its items are not shown.']);
             });
         },
+        // The stylesheet styles only an Outfitter of its own build (see
+        // src/css/outfitter.css): these classes on the container say which one runs.
+        scope_classes = BUILD.new_class + ' ' + BUILD.css_build,
         stop = function () {
             if (current) {
                 current.instance.destroy();
+                $(current.element).removeClass(scope_classes);
                 current = null;
                 clear_layout();
             }
@@ -227,6 +232,7 @@
             var settings = $.extend(read_settings(), options || {}), pending;
             stop();
             instance_count++;
+            $(element).addClass(scope_classes);
             pending = current = { element: element, instance: { destroy: function () { pending.cancelled = true; }, is_destroyed: function () { return true; } } };
             load_new_items_page(element, function (extra_items, extra_problems) {
                 if (pending.cancelled || current !== pending) { return; }
@@ -239,6 +245,7 @@
                         allow_preview: !is_wiki,
                         settings: settings,
                         images: BUILD.images,
+                        scope_class: BUILD.css_build,
                         sprites: make_sprite_source(settings),
                         copy_data: copy_data,
                         extra_new_assets: extra_items,

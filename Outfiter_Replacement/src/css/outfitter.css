@@ -16,18 +16,27 @@
  *     wiki it follows the content column. See "WIDE LAYOUT" / "NARROW LAYOUT".
  *   - Interface images are data: URIs (custom properties --outfiter-img-*),
  *     filled in by scripts/build.js from src/images/ui/*.png.
- *  scripts/build.js copies this file to dist/wiki/MediaWiki-Outfiter.css and
- *  builds it into the script (used when MediaWiki:Outfiter.css is missing or
- *  outdated; see --outfiter-css-build).
+ *  The build (scripts/lib/bundle-core.js) turns this file into
+ *  MediaWiki:Outfiter.css and also builds it into the script (used when
+ *  MediaWiki:Outfiter.css is missing or another version; see
+ *  --outfiter-css-build). It limits every rule to an Outfitter of exactly this
+ *  build: "#outfiter_container" becomes "#outfiter_container.ob-<build>" and
+ *  ".outfiter_help_tip" ".outfiter_help_tip.ob-<build>" (the script adds that class).
+ *  So a stylesheet of another version - newer or older, e.g. while Fandom still
+ *  reviews a new script - changes nothing; the script uses its built-in copy.
  * =============================================================================
  */
 
 /* ---------------------------------------------------------------------------
  * Container, frame and protection against page styles
  * ------------------------------------------------------------------------- */
-#outfiter_container {
-    /* version marker; the script compares it with its own (do not edit) */
+/* Version marker; the script compares it with its own (do not edit). The only
+ * rule that is not limited to one build (see the build note above). */
+[id="outfiter_container"] {
     --outfiter-css-build: OUTFITER_CSS_BUILD;
+}
+
+#outfiter_container {
     /* interface images (data: URIs after the build) */
     --outfiter-img-arrows: url('../images/ui/arrow-buttons.png');
     --outfiter-img-checkbox-radio: url('../images/ui/checkbox-radio.png');

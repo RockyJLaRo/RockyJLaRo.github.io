@@ -198,9 +198,9 @@ function addAsset(root, args, log) {
     log(`Added ${rules.TYPES[type].label} '${name}' with ID ${entry.id} to src/js/outfitter-new-assets.js:\n${block}`);
     const query = type === 'creature' ? `o=105&cr=${entry.id}` : type === 'mount' ? `m=${entry.id}` : `o=${entry.id}`;
     log(`\nPreview: npm start, then open http://localhost:8080/?${query}&a`);
-    log('Publish: npm run build, commit the new file(s), src/js/outfitter-new-assets.js and dist/wiki/;');
-    log('         on TibiaWiki: create the sprite page(s) (npm run wiki:sprites) and update');
-    log('         MediaWiki:Outfiter.js - see docs/MAINTAINING.md and INSTALLATION.md.');
+    log('Publish: commit and push the new file(s) and src/js/outfitter-new-assets.js; then on');
+    log('         TibiaWiki create the sprite page(s) and replace the pages the update page');
+    log('         (tools/wiki-update/) gives you - see docs/MAINTAINING.md and INSTALLATION.md.');
     return entry;
 }
 

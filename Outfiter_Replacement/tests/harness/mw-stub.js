@@ -49,7 +49,10 @@
                 if (typeof key === 'undefined') { return $.extend({}, config); }
                 return Object.prototype.hasOwnProperty.call(config, key) ? config[key] : fallback;
             },
-            set: function (key, value) { config[key] = value; }
+            // like MediaWiki: set(key, value) or set({ key: value, ... })
+            set: function (key, value) {
+                if (key && typeof key === 'object') { $.extend(config, key); } else { config[key] = value; }
+            }
         },
         loader: {
             using: function () {

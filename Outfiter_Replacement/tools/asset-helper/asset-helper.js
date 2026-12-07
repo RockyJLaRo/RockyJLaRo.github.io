@@ -15,7 +15,6 @@
     // Repository used for the "On the GitHub website" links.
     var REPO = 'https://github.com/RockyJLaRo/RockyJLaRo.github.io';
     var WIKI = 'https://tibia.fandom.com'; // where the sprite pages and MediaWiki:Outfiter.js live
-    var NEW_ITEMS_PAGE = 'MediaWiki:Outfiter/NewItems.json'; // optional, see INSTALLATION.md
 
     var R = window.OutfiterAssetRules;
     var MAIN = window.OutfiterAssets;
@@ -326,31 +325,33 @@
         });
         $('entry-text').value = R.formatEntry(entry);
 
-        $('entry-json').value = JSON.stringify(entry, null, 4);
         web.textContent = '';
+        Object.keys(folders).forEach(function (folder) {
+            var mine = files.filter(function (f) { return f.folder === folder; });
+            addStep(web, 'On GitHub, open <a href="' + REPO + '/upload/main/Outfiter_Replacement/base64/' + folder + '" target="_blank" rel="noopener">' +
+                'Outfiter_Replacement/base64/' + folder + '</a>, drop the downloaded file' + (entry.type === 'outfit' ? ' <code>' + mine[0].name + '.txt</code> (' + (mine[0].female ? 'female' : 'male') + ')' : '') +
+                ' in and press <strong>Commit changes</strong>.');
+        });
+        addStep(web, 'On GitHub, open <a href="' + REPO + '/edit/main/Outfiter_Replacement/src/js/outfitter-new-assets.js" target="_blank" rel="noopener">' +
+            'src/js/outfitter-new-assets.js</a> (pencil = edit), paste the block on a new line just above the last line <code>];</code> and press <strong>Commit changes</strong>.');
         files.forEach(function (f) {
             var title = 'Outfiter:' + f.folder + '/' + f.name.replace(/_/g, ' ');
-            addStep(web, 'Open <a href="' + WIKI + '/wiki/' + encodeURI(title.replace(/ /g, '_')) + '?action=edit" target="_blank" rel="noopener">' +
-                title + '</a> on TibiaWiki, paste the text of the downloaded file <code>' + f.name + '.txt</code>' +
-                (entry.type === 'outfit' ? (f.female ? ' (female)' : ' (male)') : '') + ' (open it in a text editor, copy everything) and save the page.');
+            addStep(web, 'On TibiaWiki, create <a href="' + WIKI + '/wiki/' + encodeURI(title.replace(/ /g, '_')) + '?action=edit" target="_blank" rel="noopener">' +
+                title + '</a>: paste the whole text of the downloaded file <code>' + f.name + '.txt</code>' +
+                (entry.type === 'outfit' ? ' (' + (f.female ? 'female' : 'male') + ')' : '') + ' (open it in a text editor, copy everything) and save. ' +
+                '(Many at once: the sprite page tool on the update page.)');
         });
-        addStep(web, 'Many sprite pages at once (bot account): <code>npm run wiki:sprites -- check</code>, then <code>upload</code> (see INSTALLATION.md).');
-        addStep(web, 'Make the item appear, either<br>' +
-            '&bull; <strong>without script review</strong> (if the Outfitter page uses <code>data-new-items-page</code>): open ' +
-            '<a href="' + WIKI + '/wiki/' + NEW_ITEMS_PAGE + '?action=edit" target="_blank" rel="noopener">' + NEW_ITEMS_PAGE + '</a> and add the JSON block ' +
-            '(below the JavaScript block) to the list <code>[ ... ]</code> - separate blocks with a comma; or<br>' +
-            '&bull; <strong>in the script</strong>: add the block to the project (steps on the right), run <code>npm run build</code> and replace ' +
-            '<a href="' + WIKI + '/wiki/MediaWiki:Outfiter.js?action=edit" target="_blank" rel="noopener">MediaWiki:Outfiter.js</a> with ' +
-            '<code>dist/wiki/MediaWiki-Outfiter.js</code> (Fandom reviews script changes before readers get them).');
-        addStep(web, 'Open the Outfitter page with your item (e.g. <code>?' + link.split('?')[1] + '</code>), reload with Ctrl+F5 and search for it in the list.');
+        addStep(web, 'After 1-2 minutes, open the <a href="../wiki-update/" target="_blank" rel="noopener">update page</a> and replace ' +
+            'MediaWiki:Outfiter.js, MediaWiki:Outfiter.css and the link templates with what it gives you. Fandom reviews the script before readers get it.');
+        addStep(web, 'Check: the GitHub page shows the item at once (<code>?' + link.split('?')[1] + '</code>, reload with Ctrl+F5); TibiaWiki once the script is approved.');
 
         local.textContent = '';
         addStep(local, 'Save the downloaded file' + (files.length > 1 ? 's' : '') + ' into ' +
             Object.keys(folders).map(function (f) { return '<code>Outfiter_Replacement/base64/' + f + '/</code>'; }).join(' and ') +
             ' in your copy of the project (<a href="' + REPO + '/tree/main/Outfiter_Replacement/base64/' + Object.keys(folders)[0] + '" target="_blank" rel="noopener">on GitHub</a>).');
-        addStep(local, 'Open <code>src/js/outfitter-new-assets.js</code> in a text editor, paste the JavaScript block on a new line just above the last line <code>];</code> and save.');
-        addStep(local, 'Run <code>npm run validate</code> and <code>npm run build</code>, preview with <code>npm start</code>, then commit and push ' +
-            '(the new file' + (files.length > 1 ? 's' : '') + ', <code>src/js/outfitter-new-assets.js</code> and <code>dist/wiki/</code>).');
+        addStep(local, 'Open <code>src/js/outfitter-new-assets.js</code> in a text editor, paste the block on a new line just above the last line <code>];</code> and save.');
+        addStep(local, 'Run <code>npm run validate</code>, look at it with <code>npm start</code>, then commit and push ' +
+            '(the new file' + (files.length > 1 ? 's' : '') + ' and <code>src/js/outfitter-new-assets.js</code>). Then the TibiaWiki steps above.');
         addStep(local, 'Shortcut with Node.js - this one command does steps 1 and 2 and checks the result (it undoes everything if a check fails):<br><code>' +
             cliCommand(entry, files).replace(/</g, '&lt;') + '</code>');
     }

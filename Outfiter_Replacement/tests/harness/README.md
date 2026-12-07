@@ -12,7 +12,7 @@ wiki. Open it with `npm start` at http://localhost:8080/wiki/Outfitter (any
 
 | Part of the wiki | Here |
 | --- | --- |
-| How the files are loaded | `MediaWiki:Outfiter.css` as a stylesheet and `MediaWiki:Outfiter.js` as an async script added after the page is ready (like `importArticles` / `mw.loader.load`), both from `/w/index.php?title=...&action=raw&ctype=...`. Options: script early, late, twice, or no stylesheet. |
+| How the files are loaded | `MediaWiki:Outfiter.css` as a stylesheet and `MediaWiki:Outfiter.js` as an async script added after the page is ready (like `importArticles` / `mw.loader.load`), both from `/w/index.php?title=...&action=raw&ctype=...`. Options: script early, late, twice, or no stylesheet; `js=legacy` / `css=legacy` use the script / stylesheet TibiaWiki had before (`tests/legacy/`, `src/css/legacy-wiki.css`) to test the changeover. |
 | The sprite pages | `/w/index.php?title=Outfiter:<Folder>/<Name>&action=raw` - `scripts/serve.js` answers with `base64/<Folder>/<Name>.txt` (and 404 for pages that do not exist, like MediaWiki). |
 | Other wiki pages | `MediaWiki:Outfiter/NewItems.json` etc. from `tests/harness/wiki/<Title>.txt` (`:` and `/` written as `__`). |
 | MediaWiki's JavaScript | `mw-stub.js`: `mw.config`, `mw.loader.using/load`, `mw.util.getUrl` (same URLs as MediaWiki), `mw.hook` with memory, and `wikipage.content` fired when the page is ready and again on "re-render". |

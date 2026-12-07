@@ -14,12 +14,18 @@ two, and test results for the replacement in `Outfiter_Replacement/`.
   does not have, no start-up through MediaWiki, no clean-up, an `alert()`, and a
   jQuery selector that jQuery 4 removed. The replacement fixes all of these without
   changing the interface (pixel-identical at 9 sizes and 4 views).
-- **The live wiki could not be inspected from this environment.** Fandom refused the
-  automated requests. What is known about it comes from the repository's own history
-  and from search-engine excerpts. The comparison with the live script and the check of
-  the live sprite pages are therefore tools (`npm run compare:production`,
-  `npm run wiki:sprites -- check`) for you to run before installing; see section 7 and
-  INSTALLATION.md, section 2.
+- **The live wiki** could not be read from this environment (Fandom refuses
+  automated requests). Its pages were sent by the wiki's maintainer on 7 December
+  2026 (`MediaWiki:Outfiter.js`, `MediaWiki:Outfiter.css`, `MediaWiki:Common.js`,
+  `Template:OutfiterLink`, `Template:MountLink`) and compared in detail (sections 7
+  and 8). In short: every live outfit and mount, every link setting and colour is
+  the same in the replacement. Creatures and 17 other items are new. Common.js and the
+  Outfiter page need no change. The live templates have two bugs, fixed in the
+  generated ones.
+- The wiki is updated by replacing pages with what the update page makes in the
+  browser, without a build step (section 9). Replacing the script and the stylesheet
+  at the same time is safe although Fandom reviews only the script (tested with the
+  live script).
 
 Contents:
 
@@ -48,7 +54,8 @@ Contents:
   158.0.8127.88).
 - Went through the git history (first commit `add07e6`, which was taken from the wiki
   script) to see what the wiki version looked like and what changed since.
-- Tried to read the live wiki pages (section 7).
+- Tried to read the live wiki pages; then compared the pages the maintainer saved from
+  the wiki (section 7).
 - Built the replacement as a separate folder; the original files were not changed
   (checked with `git status` / `git diff` on every commit).
 
@@ -180,74 +187,121 @@ replacement applies these corrections on the wiki.
 
 ## 7. The live Outfitter on TibiaWiki
 
-**What was tried:** reading `https://tibia.fandom.com/wiki/MediaWiki:Outfiter.js`,
-`MediaWiki:Outfiter.css`, the Outfitter page, `MediaWiki:Common.js` / `ImportJS` and
-sprite pages with `action=raw`, and the MediaWiki API. Fandom answered with a
-Cloudflare challenge / HTTP 402 to automated requests. Reading archived copies
-(Internet Archive) was not allowed in this environment either. Nothing was
-circumvented, and nothing on the wiki was changed.
+**Access.** Fandom answers automated requests from this environment with a
+Cloudflare challenge (HTTP 403/402); reading archived copies was not allowed here either.
+Nothing was circumvented and nothing on the wiki was changed. The maintainer saved the
+pages from the wiki and sent them (7 December 2026); copies are in `tests/legacy/` and
+`src/css/legacy-wiki.css`.
 
-**What is known**, from the repository's first commit (taken from the wiki script):
+**`MediaWiki:Common.js`** (41 KB) loads the Outfitter like this, inside `$(function () {...})`:
 
-- the script page is `MediaWiki:Outfiter.js`; it shares its item lists with
-  `MediaWiki:Outfiter/Template.js` ("shared variables ... START/END" comments) and
-  mentions `Template:OutfiterLink`, `Template:MountLink`, `Template:CreatureLink`;
-- the Outfitter draws into `#outfiter_container`;
-- the loading and error images were wiki files (`Outfiter_Loading.gif`,
-  `Outfiter_Error.png` on static.wikia.nocookie.net);
-- the sprite files carry `[[Category:Outfiter]]` and `#REDIRECT [[Outfiter:...]]`,
-  i.e. they are the text of the wiki pages `Outfiter:<Folder>/<Name>`.
+```js
+if (mw.config.get('wgPageName') === 'Outfiter') {
+    importArticles({ type: 'script', article: 'MediaWiki:Outfiter.js' },
+                   { type: 'style',  article: 'MediaWiki:Outfiter.css' });
+}
+if ($('div.outfiter_template').length) {
+    importArticles({ type: 'script', article: 'MediaWiki:Outfiter/Template.js' });
+}
+```
 
-**What search-engine excerpts say** (not verified; the pages could not be opened):
+So both pages load only on the page Outfiter. `MediaWiki:Outfiter.css` is not loaded
+on articles; Template.js has its own lists. Nothing else in Common.js concerns the
+Outfitter. **No change is needed.**
 
-- The Outfitter page is [Outfiter](https://tibia.fandom.com/wiki/Outfiter).
-- [Outfiter/Code](https://tibia.fandom.com/wiki/Outfiter/Code) says it is no longer used
-  to run the Outfitter and points to `MediaWiki:Outfiter.js` and
-  `MediaWiki:Outfiter.css`. Its (old) code has the defaults `facing: 1`, `soft: true`.
-- [Category:Outfiter](https://tibia.fandom.com/wiki/Category:Outfiter) lists the sprite
-  pages (e.g. `Outfiter:Male/Fiend Slayer`, `Outfiter:Mount/Antelope`) and an older
-  `MediaWiki:Custom Scripts/Outfiter/Outfiter.js`.
-- [NPC Outfitter Codes](https://tibia.fandom.com/wiki/NPC_Outfitter_Codes) links into the
-  Outfitter with `Outfiter?o=...&c1=...`.
-- [Category:Pages Using Outfitter](https://tibia.fandom.com/wiki/Category:Pages_Using_Outfitter)
-  lists the pages that use `{{Outfitter}}`.
-- Fandom: changes to site JavaScript are served only after Fandom's review;
-  `MediaWiki:ImportJS` can import MediaWiki-namespace scripts; the FandomMobile skin
-  does not run `MediaWiki:Common.js` / `ImportJS`; scripts hosted outside Fandom are
-  generally not allowed.
+**`MediaWiki:Outfiter.js`** (2431 lines, 138 KB), the old interface:
+
+| Finding | Where (line) | Effect |
+| --- | --- | --- |
+| Draws into `#outfiter_container` with `$(function () {...})` | 734 | The Outfiter page has that element; the replacement uses it too |
+| Sprites from `/index.php?title=Outfiter:<Type>/<Name>&action=raw`, only when the host is tibia.fandom.com; otherwise `base64/...` | 1376 | Same pages as the replacement (which uses `mw.util.getUrl`, follows redirects and allows 1 hour of caching) |
+| Loading / error image from `static.wikia.nocookie.net` (wiki files) | 8-9 | The replacement has them built in |
+| Injects its own `<style class="outfiter_style">` for the images | 2282-2307 | The replacement has none of that |
+| `alert()` pop-ups | 1861, 1864, 2130 | Gone in the replacement (no pop-ups) |
+| `:eq()` selector (removed in jQuery 4) | 2114 | Replaced by `.eq()` |
+| No creatures (no `outfiter_creature_names`, no `cr` option) | - | 803 creatures are new |
+| Newer JavaScript (`const`, arrow functions, template strings) at the end | 2317-2421 | Shows that the wiki accepts it; the replacement stays plain ES5 anyway |
+| Admin button "Update OutfiterLink and MountLink Templates" (writes both templates through the API) | 2335-2430 | Removed in the replacement, as decided by the maintainer; see the bugs below |
+
+Bugs in that admin button:
+
+- `if (is_allowed)` tests the function itself (always true), so the button and its
+  message box appeared under the Outfitter for **every visitor** (line 2421); the
+  rights check never ran, and it would have failed anyway (`return True` /
+  `return False`, lines 2371-2373, are undefined names).
+- `name.replace("_", " ")` replaces only the **first** underscore (lines 2343, 2353),
+  so the templates it wrote contain `Lion of_War`, `Hand of_the_Inquisition`,
+  `Black Sheep_(Mount)` ... - names nobody types, so those outfits and mounts fall back
+  to Citizen / None.
+- MountLink has no space between the address and the link text (`...}}Outfiter]`),
+  so the link shows as a bare "[1]" and the address ends in `...Outfiter`.
+- The error handlers use `messagediv` outside its scope and call
+  `jqXHR.responseText.text()` (lines 2406-2409): an edit error would end in a script
+  error.
+
+**`MediaWiki:Outfiter.css`** (505 lines, 9.6 KB): the old two-column design
+(`grid-template-columns: 165px 550px`). Every rule starts with `.outfiter`, so the new
+interface (which uses many of the same class names) would get them too. That is why the
+replacement's stylesheet carries it only for the old script, and the new script does
+not let it through (section 9).
+
+**`Template:OutfiterLink` / `Template:MountLink`**: written by the admin button above
+(same text, same bugs). Output: `Outfiter?o=<id>&f=2&f=2&c1=78&c2=69&c3=58&c4=76` and
+`Outfiter?o=105&f=2&m=<id>`. **`Template:CreatureLink`** does not exist yet.
+
+Search-engine excerpts (before the pages were sent) had suggested other link defaults
+(`facing: 1`, `soft: true`). That was the old, unused page `Outfiter/Code`. The live
+script has `facing: 2`, `soft: false`, the same as the replacement.
 
 ## 8. Repository vs live wiki
 
-| Area | Repository (GitHub page) | Live wiki | Replacement |
-| --- | --- | --- | --- |
-| Interface | Current GitHub interface (mobile layout, asset helper, new options) | Unknown version, probably older (the repository was adapted from it and improved) | GitHub interface, unchanged |
-| Item lists | 275 / 803 / 216, corrected names and frames | Unknown; at least the old typos may still be there | Same as repository; `compare:production` lists every difference |
-| Link defaults | `facing: 2`, `soft: false` | Unknown; old `Outfiter/Code` had `facing: 1`, `soft: true` | Same as repository; `compare:production` checks them |
-| Sprites | `base64/` files | `Outfiter:<Folder>/<Name>` pages | Wiki pages on the wiki, files elsewhere |
-| Images | `images/` files | wiki files | built in (data: URIs) |
-| Loading | `<script>` tags in `index.html` | unknown (`ImportJS`, `Common.js` or other) | one script + one stylesheet; loader snippet in INSTALLATION.md if needed |
-| Template code / `Template.js` | generates `{{Outfitter}}` code | renders it on articles | unchanged generator; `Template.js` not replaced |
+`npm run compare:production -- tests/legacy/MediaWiki-Outfiter.js` (29 lists and
+settings compared):
 
-Because the live version is unknown, the replacement keeps everything that links,
-templates and other pages rely on (IDs, option names, defaults, colour table,
-container id, sprite page names, `Template.js`) exactly as in the repository, and
-INSTALLATION.md makes the comparison with the live script the first step.
+| Area | Live wiki | Replacement |
+| --- | --- | --- |
+| Mounts | 262 (IDs 1-262) | the same 262 with the same IDs and settings, + 13 new (263-275) |
+| Outfits 0-99 | 100 | the same |
+| Other outfits 100-199 | 77 (100-176) | the same + Sugar Fairy, Silverfrost, Iceplume (177-179) |
+| Player outfits 200+ | 36 (200-235) | the same + Omega Knight (236) |
+| Creatures | none | 803 |
+| Frame counts, delays, colour masks, addon / riding / female rules | | identical for every live item; 20 new entries for the new items |
+| Link defaults (`outfiter_def`, `outfiter_def_template`), option names, colour table | | identical (the replacement adds `creature` / `cr`) |
+| Sprite pages | the 619 the live lists use | those 619 + 821 new = 1440 |
+| Interface | old two-column design | GitHub interface |
+| Templates | OutfiterLink, MountLink (with the bugs above) | the same layout, fixed, + CreatureLink |
+| Admin button | present (shown to everyone) | removed |
+
+So existing links (`?o=..&m=..&c1=..`) and `{{Outfitter}}` template code show the same
+items as before.
 
 ## 9. Decisions for the replacement
 
-- A new folder, original untouched; no framework, no bundler: two short Node scripts
-  (`scripts/build.js`, `scripts/lib/bundle.js`, about 360 lines) wrap the files into
-  one ES5 script (checked with acorn), reproducible byte for byte.
-- One script page and one stylesheet page, the names the wiki already uses, so the
-  existing loader (whatever it is) keeps working.
-- The stylesheet decides the layout (container queries) and tells the script; the
-  standalone page uses the very same two files.
-- The script carries a copy of the stylesheet as a fallback, so a missing or outdated
-  `MediaWiki:Outfiter.css` cannot break the look.
-- `Template.js` is left alone (it renders `{{Outfitter}}` on many articles; replacing
-  it is a separate change). `dist/wiki/Outfiter-Template-data.js` provides its lists.
-- New items can come from a JSON page, so adding an item on the wiki does not have to
-  wait for a script review.
+- A new folder, original untouched; no framework, no bundler.
+- **Update by replacing pages, without a build step.** The build
+  (`scripts/lib/bundle-core.js`) runs in Node.js and in the browser with byte-for-byte
+  the same result (it carries its own SHA-256 for the build ids). The update page
+  (`tools/wiki-update/`) makes `MediaWiki:Outfiter.js`, `MediaWiki:Outfiter.css` and
+  the three templates from the files on GitHub. The standalone page builds itself the
+  same way. The maintainer edits on the GitHub website, so nothing built is committed;
+  there is nothing to keep up to date.
+- **One script page and one stylesheet page**, the names Common.js already loads.
+- **Safe changeover.** Fandom serves a changed script only after review, but a
+  stylesheet at once. The new stylesheet limits every rule to the Outfitter of its
+  own build (`#outfiter_container.ob-<build>`; the script adds that class), and
+  carries the old stylesheet limited to the old script
+  (`:where(#outfiter_container:not(.outfiter_v2))`, so its specificity is unchanged).
+  The script carries its own stylesheet for any mismatch. Every combination was tested.
+- **Templates** generated from the lists, in the live layout, with the two fixes. The
+  admin button is not ported (maintainer's decision).
+- **Sprite pages in bulk** with a console tool run by the maintainer on TibiaWiki
+  (same site, so the wiki's own API and login; it downloads the files from GitHub
+  Pages, which allows that: `access-control-allow-origin: *`, checked). It only
+  creates missing pages, after confirmation.
+- A typo in `outfitter-new-assets.js` (easy to make on the GitHub website) leaves out
+  only the new items. The update page refuses to hand out pages until it is fixed, so
+  it never reaches readers.
+- `Template.js` is left alone (it renders `{{Outfitter}}` on many articles).
 
 ## 10. Test results
 
@@ -259,14 +313,17 @@ Playwright 1.65.2), after `rm -rf node_modules && npm ci`:
 | `npm ci` | 5 packages, 0 vulnerabilities |
 | `npm audit` | 0 vulnerabilities |
 | `npm run validate` | 0 errors, 1 warning (Vampiric_Essence, section 6) |
-| `npm run build:check` | up to date (version 2.0.0, build `e1001b053994`) |
-| `npm run test:unit` | **60/60 passed** (add-asset 12, asset rules 7, build 13, production comparison 6, checker 16, sprite pages 6) |
-| `npm run test:e2e` | **181/181 passed** in 1.4 min (standalone page with jQuery 3.8.0) |
-| `npm test` (all of the above) | passed |
-| Browser suite with jQuery 3.6.4, 3.7.1, 4.1.0 (`OUTFITTER_JQUERY_FILE` / earlier default) | 181/181 passed with each |
-| Loader code of INSTALLATION.md 4.4 (both variants, taken from the document) on the wiki-like page | starts the Outfitter with `MediaWiki:Outfiter.css` loaded on a page with `#outfiter_container`; requests nothing on a page without it. Fandom's real `importArticles` was not available; a stand-in that loads the pages with `action=raw` was used |
+| `npm run build:check` | builds (version 2.0.0, build `dad5a74764db`); vendor/jquery.min.js up to date |
+| `npm run test:unit` | **66/66 passed** (add-asset 12, asset rules 7, build 19, production comparison 6, checker 16, sprite pages 6) |
+| `npm run test:e2e` | **192/192 passed** in 2.3 min (standalone page with jQuery 3.8.0) |
+| `npm test` (all of the above) | passed, 2.5 min |
+| Browser suite with jQuery 3.6.4, 3.7.1 and 4.1.0 (`OUTFITTER_JQUERY_FILE`) | running for this version (the previous version passed 181/181 with each of 3.6.4, 3.7.1, 3.8.0, 4.1.0) |
+| `npm run compare:production -- tests/legacy/MediaWiki-Outfiter.js` (the live script) | no item or setting lost or changed (section 8) |
 | `npm run compare:production` against the original's `js/outfitter.js` and `js/outfitter-assets.js`, and against the first commit | original: no differences; first commit: the corrections listed in section 6 |
-| Folder copied alone (outside the repository), `npm ci && npm test` | passed: 58 unit + 145 browser tests; the 2 + 36 tests that compare with the original were skipped as designed |
+| Update page in the browser vs `npm run build` | script, stylesheet and the three templates byte-for-byte the same |
+| Templates made from the live script's lists vs the live templates | the same, apart from the two fixes (section 7) |
+| `access-control-allow-origin` of GitHub Pages (needed by the sprite page tool) | `*` |
+| Folder copied alone (outside the repository), `npm ci && npm test` | to be repeated for this version (the previous version passed: 58 unit + 145 browser tests, the tests that compare with the original skipped as designed) |
 
 The browser tests (`tests/e2e/`):
 
@@ -275,26 +332,26 @@ The browser tests (`tests/e2e/`):
 | `regressions.spec.js` | 38 | The original's regression tests (ported) |
 | `workflows.spec.js` | 19 | Every feature: lists, addons, colours, mount, creature, animation, floor, name, HP bar, zoom, downloads, links, template code, keyboard |
 | `responsive.spec.js` | 35 + 6 phone | Layouts from 320 px to 1920 px, phone (Pixel 7 emulation): touch targets, pinned preview, swiping |
-| `asset-helper.spec.js` | 13 + 1 phone | The Asset Helper for every item type, preview, downloads, collection check |
-| `new-assets.spec.js` | 6 | Broken / good blocks in `outfitter-new-assets.js` |
+| `asset-helper.spec.js` | 13 + 1 phone | The Asset Helper for every item type, preview, downloads, publish steps, collection check |
+| `new-assets.spec.js` | 7 | Broken / good blocks in `outfitter-new-assets.js`; a typo only hides the new items |
 | `fandom.spec.js` | 27 | On the wiki-like page (`tests/harness/`): start-up through `mw.hook`, sprite page names and `action=raw` URLs, only `window.TibiaOutfitter` global, other scripts' globals and handlers untouched, script loaded early / late / twice, page without the element, same pixels as the standalone page despite the skin, layout follows the content column, missing or outdated stylesheet, sticky header, `overflow: hidden` column, re-render (no doubled handlers), `destroy()`, sprite redirects, missing sprite page, memory cache, the JSON page (valid, invalid, missing, wrong namespace) |
+| `legacy.spec.js` | 4 | The changeover: the **live old script** with its own stylesheet vs with the new one: **0 different pixels** (and different without any stylesheet, so the check means something); the new script with the old stylesheet looks like with its own; a stylesheet of another build changes nothing |
+| `wiki-update.spec.js` | 6 | The update page: same files as `npm run build`, Copy works, a typo or a broken block blocks copying; the sprite page tool (against an imitation of `mw.Api`) creates only missing pages, only after confirmation, and nothing when you say no |
 | `parity.spec.js` | 36 | Pixel comparison with the original GitHub page at 1920x1080, 1440x1000, 1280x720, 1181x800, 1180x800, 1024x768, 768x1024, 390x844, 320x640 in 4 views: **0 different pixels** (the share-link box, which shows the page address, is masked), no script errors |
 
 ## 11. Not verified, and how to verify it
 
 | Not verified | Why | How to verify |
 | --- | --- | --- |
-| Content of the live `MediaWiki:Outfiter.js`, `MediaWiki:Outfiter.css`, `MediaWiki:Outfiter/Template.js` (items, IDs, link defaults) | Fandom refused automated requests | Save them with `?action=raw`, `npm run compare:production -- <file>` (INSTALLATION.md 2.3) |
-| How the live script is loaded (`ImportJS`, `Common.js`, gadget) and on which pages | same | INSTALLATION.md 2.2 |
-| That all 1440 sprite pages exist on the wiki, especially the 5 corrected names | same | `npm run wiki:sprites -- check` (INSTALLATION.md 2.4) |
-| `scripts/wiki-sprites.js` against the real MediaWiki API (it was tested against a local imitation only); whether Fandom lets it through | not allowed / refused here | Run `check` (read-only) first; if Fandom blocks it, check pages by hand |
-| Fandom's real skin and its CSS specificity; Fandom's scripts, ads, gadgets | only an imitation was available (`tests/harness/`) | INSTALLATION.md section 3 (test on your user page) and section 5 |
-| Fandom's script review, caching (CDN) and content rules for this script | needs the real wiki | Submit for review; check `TibiaOutfitter.build` after approval |
-| FandomMobile skin | needs the real wiki | Expected not to run site JavaScript (as before); check on a phone |
-| Fandom's MediaWiki and jQuery versions | needs the real wiki | `mw.config.get('wgVersion')`, `jQuery.fn.jquery` in the console; tested with jQuery 3.6.4-4.1.0 |
+| Which of the 1440 sprite pages exist on TibiaWiki (821 are expected to be missing) | the wiki cannot be read from here | The sprite page tool lists them before creating anything |
+| The sprite page tool against the real wiki (tested against an imitation of `mw.Api`), and whether a Fandom security rule blocks it from downloading the files from GitHub Pages | needs the real wiki | Run it; it stops after three failed downloads and says so. Otherwise use the list by hand |
+| Fandom's review of this script, and how long it takes | needs Fandom | Special:JSPages after saving |
+| That Fandom saves the stylesheet as it is (it uses container queries, `:has()`, `:where()`; MediaWiki does not filter site CSS, Fandom is not known to) | needs the real wiki | After saving, open `MediaWiki:Outfiter.css?action=raw` and compare with the update page; `TibiaOutfitter` warns in the console if the stylesheet does not match |
+| Fandom's real skin and scripts (tested against an imitation, `tests/harness/`) | needs the real wiki | INSTALLATION.md, "Check" |
 | Firefox and Safari | only Chromium is installed here | Open the Outfitter in Firefox (121+) and Safari (16+) once |
-| Whether `{{Outfitter}}` images on articles still match | `Template.js` was not changed and not read | INSTALLATION.md 5.7 |
-| Whether `MediaWiki:Outfiter/NewItems.json` needs Fandom's review | Fandom policy for JSON pages unknown | Ask Fandom, or test it on the wiki |
+| FandomMobile | needs the real wiki | Expected not to run site JavaScript (as before) |
+| `MediaWiki:Outfiter/Template.js` | not sent, not changed | `{{Outfitter}}` images on a few articles look as before |
+| `npm run wiki:sprites` against the real MediaWiki API (only against a local imitation) | not allowed / refused here | Optional tool; the browser tool replaces it |
 
 ## 12. Suggestions for the original (not done)
 

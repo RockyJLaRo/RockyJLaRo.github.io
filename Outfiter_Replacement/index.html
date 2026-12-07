@@ -9,11 +9,10 @@
     <!-- no favicon yet: an empty one stops browsers from requesting /favicon.ico -->
     <link rel="icon" href="data:,">
 
-    <!-- The standalone (GitHub-style) page. It uses exactly the files that go to
-         TibiaWiki: dist/wiki/MediaWiki-Outfiter.css = MediaWiki:Outfiter.css and
-         dist/wiki/MediaWiki-Outfiter.js = MediaWiki:Outfiter.js. -->
+    <!-- The standalone (GitHub-style) page. Header and footer: src/site/page.css.
+         The Outfitter's stylesheet and script are MediaWiki:Outfiter.css and
+         MediaWiki:Outfiter.js, built here from src/ (see src/site/standalone.js). -->
     <link rel="stylesheet" href="src/site/page.css">
-    <link rel="stylesheet" href="dist/wiki/MediaWiki-Outfiter.css">
 </head>
 
 <body>
@@ -39,12 +38,13 @@
         document.getElementById('copyright-year').textContent = new Date().getFullYear();
     </script>
 
-    <!-- jQuery (on the wiki: MediaWiki's own copy), then the Outfitter - one file
-         with the settings, item lists, asset rules and app (built from src/js/ by
-         scripts/build.js). Away from the wiki the sprite sheets are read from
-         base64/<Folder>/<Name>.txt next to this page. -->
+    <!-- jQuery (on the wiki: MediaWiki's own copy), then the build and the loader:
+         they make MediaWiki:Outfiter.css / .js from the files in src/ - exactly as
+         for the wiki - and start it. Away from the wiki the sprite sheets are read
+         from base64/<Folder>/<Name>.txt next to this page. -->
     <script src="vendor/jquery.min.js"></script>
-    <script src="dist/wiki/MediaWiki-Outfiter.js"></script>
+    <script src="scripts/lib/bundle-core.js"></script>
+    <script src="src/site/standalone.js"></script>
 
 </body>
 

@@ -27,15 +27,15 @@ Contents:
 
 Every new creature, mount or outfit needs exactly two things:
 
-1. its **sprite sheet** (the picture): on TibiaWiki the page
-   `Outfiter:<Folder>/<Name>`, in the project the file `base64/<Folder>/<Name>.txt`
-   (the same text), and
-2. a small **block** of settings: in the project at the end of
-   `src/js/outfitter-new-assets.js`, or, on the wiki, in the optional page
-   `MediaWiki:Outfiter/NewItems.json` (as JSON).
+1. its **sprite sheet** (the picture): in the project the file
+   `Outfiter_Replacement/base64/<Folder>/<Name>.txt`, on TibiaWiki the page
+   `Outfiter:<Folder>/<Name>` (the same text), and
+2. a small **block** of settings at the end of
+   `Outfiter_Replacement/src/js/outfitter-new-assets.js`.
 
-The **Asset Helper** makes both for you and checks them. Start it on your computer
-(section 4.1): `npm start`, then http://localhost:8080/tools/asset-helper/.
+The **Asset Helper** makes both for you and checks them:
+https://rockyjlaro.github.io/Outfiter_Replacement/tools/asset-helper/
+(once this folder is on the `main` branch; or `npm start` on your computer).
 
 1. Prepare a PNG sprite sheet (section 3).
 2. Open the Asset Helper. Choose what you are adding, type the name, choose the PNG.
@@ -43,21 +43,25 @@ The **Asset Helper** makes both for you and checks them. Start it on your comput
 4. Press **Show preview** and look at your item in the Outfitter (walking, addons,
    colours, female).
 5. Download the sprite file(s) and copy the block (step 6 of the page).
-6. Put them on the wiki and/or into the project (step 6c of the page, section 4.3).
+6. On the GitHub website: upload the file(s), paste the block, commit (section 4.3).
+7. On TibiaWiki: create the sprite page(s), then replace the Outfitter's pages with
+   what the update page gives you
+   (https://rockyjlaro.github.io/Outfiter_Replacement/tools/wiki-update/;
+   [INSTALLATION.md](../INSTALLATION.md), section 2).
 
-You never edit `src/js/outfitter-app.js` or `src/js/outfitter-assets.js` for this.
+No build step and no Node.js needed. You never edit `src/js/outfitter-app.js` or
+`src/js/outfitter-assets.js` for this.
 
 ## 2. Where is my change?
 
 | Stage | Where it is | Who sees it |
 | --- | --- | --- |
 | **Preview** | Only inside the Asset Helper page (lost when you reload it) | Only you |
-| **In the project** | `base64/...` and `src/js/outfitter-new-assets.js` on your computer | Only you (`npm start`) |
-| **Built** | `dist/wiki/MediaWiki-Outfiter.js` after `npm run build` | Only you, until it is copied to the wiki or pushed |
-| **Committed on GitHub** | The repository; on the `main` branch also the GitHub page (`/Outfiter_Replacement/`) about 1-2 minutes later | Everyone who opens the GitHub page |
-| **On TibiaWiki** | Sprite page saved; block in `MediaWiki:Outfiter/NewItems.json`, or new `MediaWiki:Outfiter.js` **approved** by Fandom's script review | Everyone on the wiki (sprite pages may be cached for up to an hour) |
+| **Committed on GitHub** | The repository; on the `main` branch also the GitHub page (`/Outfiter_Replacement/`) and the update page, about 1-2 minutes later | Everyone who opens the GitHub page |
+| **Sprite page on TibiaWiki** | `Outfiter:<Folder>/<Name>` saved | Nobody yet: the wiki's script does not list the item until it is replaced |
+| **Script on TibiaWiki** | `MediaWiki:Outfiter.js` replaced and **approved** by Fandom's script review | Everyone on the wiki (sprite pages may be cached for up to an hour) |
 
-The Asset Helper never saves or publishes anything by itself.
+The Asset Helper and the update page never save or publish anything by themselves.
 
 ## 3. Prepare the sprite sheet
 
@@ -91,18 +95,16 @@ a wrong guess shows as blank or jumping frames.
 
 ## 4. Add an item with the Asset Helper
 
-### 4.1 Start it
+### 4.1 Open it
 
-One-time setup: install **Node.js** (the "LTS" version, 22 or newer) from
+On the GitHub page: https://rockyjlaro.github.io/Outfiter_Replacement/tools/asset-helper/
+
+Or on your computer: install **Node.js** (the "LTS" version, 22 or newer) from
 https://nodejs.org, get a copy of the project (e.g. GitHub Desktop: *File -> Clone
-repository*), open a terminal in the folder `Outfiter_Replacement` and run `npm ci`.
-
-Then, each time: `npm start` in that folder and open
-http://localhost:8080/tools/asset-helper/ (stop with Ctrl+C). Opening the file by
-double-clicking does **not** work (browsers block loading the sprite files).
-
-Once this folder is on the `main` branch, the Asset Helper is also on the GitHub page:
-https://rockyjlaro.github.io/Outfiter_Replacement/tools/asset-helper/
+repository*), open a terminal in the folder `Outfiter_Replacement`, run `npm ci` once
+and `npm start` each time, then open http://localhost:8080/tools/asset-helper/ (stop
+with Ctrl+C). Opening the file by double-clicking does **not** work (browsers block
+loading the sprite files).
 
 ### 4.2 Prepare it
 
@@ -118,44 +120,40 @@ https://rockyjlaro.github.io/Outfiter_Replacement/tools/asset-helper/
 6. Press **Show preview**. The real Outfitter opens inside the page with your item
    selected and animated. Try the addons, the female version, colours and a mount.
 
-### 4.3 Put it on the wiki and into the project
+### 4.3 Publish it
 
-Step 6 of the page gives you the sprite file(s) to download, the block (JavaScript,
-for the project) and the same block as JSON (for the wiki page
-`MediaWiki:Outfiter/NewItems.json`), and lists the steps with links:
+Step 6 of the page gives you the sprite file(s) to download and the block to copy, and
+lists these steps with links:
 
-**On TibiaWiki**
+**On the GitHub website and TibiaWiki** (you need write access to the repository)
 
-1. Create the sprite page(s): open `Outfiter:<Folder>/<Name>` (the page links there),
-   paste the whole text of the downloaded `.txt` file, save. For many pages at once
-   (bot password): `npm run wiki:sprites -- upload` (INSTALLATION.md, section 4.1).
-   **Create the sprite page before the item appears**, otherwise it shows "could not
-   be loaded" until the page exists.
-2. Make the item appear, either
-   - in `MediaWiki:Outfiter/NewItems.json` (if the Outfitter page uses it, see
-     INSTALLATION.md section 7.2): add the JSON block to the list `[ ... ]`, blocks
-     separated by commas. No script review needed; or
-   - in the script: add the block to the project (below), `npm run build`, and replace
-     `MediaWiki:Outfiter.js` with `dist/wiki/MediaWiki-Outfiter.js` (Fandom reviews it
-     first).
-3. Keep the wiki's other lists in step, as before: `MediaWiki:Outfiter/Template.js`
-   (for `{{Outfitter}}` images on articles) and `Template:OutfiterLink`,
-   `Template:MountLink`, `Template:CreatureLink`.
+1. Open the folder `Outfiter_Replacement/base64/<Folder>` on GitHub (the page links
+   there: **Add file -> Upload files**), drop the downloaded file in and press
+   **Commit changes**. A player outfit has two files called `<Name>.txt`: the male one
+   goes into `base64/Male`, the female one into `base64/Female` (the buttons say
+   which is which; if your browser renamed one to `<Name> (1).txt`, rename it back).
+   - **GitHub replaces an existing file without asking.** The Asset Helper warns you
+     if the name is taken; then choose another name.
+2. Open `Outfiter_Replacement/src/js/outfitter-new-assets.js` on GitHub (pencil =
+   edit), paste the block on a new line **just above the last line `];`** and press
+   **Commit changes** (message e.g. "Add Example Creature").
+3. On TibiaWiki create the sprite page(s) `Outfiter:<Folder>/<Name>` (the page links
+   there): paste the whole text of the downloaded `.txt` file and save. For many at
+   once: the sprite page tool on the update page.
+4. After 1-2 minutes open the update page and replace `MediaWiki:Outfiter.js`,
+   `MediaWiki:Outfiter.css` and the link templates (INSTALLATION.md, section 2). If it
+   shows a problem at the top, fix that first (section 7).
+5. Check: the GitHub page shows the item at once (reload with Ctrl+F5); TibiaWiki once
+   Fandom has approved the script.
 
-**In the project**
+**On your computer** (Node.js)
 
-1. Save the downloaded file(s) into `Outfiter_Replacement/base64/<Folder>/` (player
-   outfit: male file into `base64/Male`, female file into `base64/Female`; both are
-   called `<Name>.txt`, the buttons say which is which; if your browser renamed one to
-   `<Name> (1).txt`, rename it back).
-2. Open `src/js/outfitter-new-assets.js` in a text editor and paste the JavaScript
-   block on a new line **just above the last line `];`**.
-3. `npm run validate` (must end with `0 error(s)`), `npm run build`, look at it with
-   `npm start`, then commit and push the new file(s), `src/js/outfitter-new-assets.js`
-   and `dist/wiki/`.
-
-Items added through `MediaWiki:Outfiter/NewItems.json` should be added to the project
-too (and removed from the JSON page) at the next script update, so both stay the same.
+1. Save the downloaded file(s) into `Outfiter_Replacement/base64/<Folder>/`.
+2. Open `src/js/outfitter-new-assets.js` in a text editor and paste the block on a new
+   line **just above the last line `];`**.
+3. `npm run validate` (must end with `0 error(s)`), look at it with `npm start`, then
+   commit and push the new file(s) and `src/js/outfitter-new-assets.js`. Then steps 3-5
+   above.
 
 **Two people adding items at the same time?** Both may get the same ID. The second
 one is then skipped with a notice ("uses ID 788, which already belongs to ...").
@@ -184,16 +182,14 @@ options: `--standing N --walking N` (frame counts), `--colourisable`,
 `--addons none|addon_1|both|one_at_a_time`, `--female yes|no`, `--can-ride yes|no`,
 `--female-name NAME`, `--note "where the sprite comes from"`, and `--dry-run` (only
 check, write nothing). `node scripts/add-asset.js --help` lists them all. It never
-overwrites an existing sprite file. Afterwards: `npm run build`, and the wiki steps of
+overwrites an existing sprite file. Afterwards: commit and push, then the wiki steps of
 section 4.3.
 
 ## 6. The block in src/js/outfitter-new-assets.js
 
 Each new item is one block. Text goes in `'single quotes'`; `true`, `false` and
 numbers have no quotes; every block ends with `},`. The top of
-`src/js/outfitter-new-assets.js` repeats this table. (In
-`MediaWiki:Outfiter/NewItems.json` the same block is written as JSON: names in
-`"double quotes"`, no comments, no comma after the last block.)
+`src/js/outfitter-new-assets.js` repeats this table.
 
 Creature:
 
@@ -269,7 +265,8 @@ Rules:
 | Asset Helper, step 5 | automatic while you fill in the page | the new item: name, ID, sheet size, settings |
 | Asset Helper, "Check the collection" | **Check new items** (fast) or **Check every sprite file** (downloads about 120 MB) | the items and sprite files of the copy you opened |
 | Your computer | `npm run validate` | every list, rule, block and sprite file in the project (changes nothing) |
-| Your computer | `npm run wiki:sprites -- check` | that every sprite page exists on TibiaWiki and matches the project (read-only) |
+| Update page | at the top, when you open it | a typo or a broken block in `src/js/outfitter-new-assets.js` (then it does not let you copy the pages) |
+| TibiaWiki | the sprite page tool (update page) | which sprite pages are missing on the wiki |
 | Your computer | `npm test` | everything above that runs locally, plus the unit and browser tests |
 
 **Problems** (errors) are things users would see broken: a missing or unreadable
@@ -290,7 +287,8 @@ settings use.
 | `the sheet has 2 rows of 64px but the rules need 9` | Frame counts or addon settings do not fit the sheet. |
 | `the sheet is 256px wide but should be 512px` | Colour masks / outfit sheets are 512 px wide; plain creature and mount sheets 256 px. |
 | `This file is not a PNG image` | Save the sheet as PNG. |
-| `Out of date (run "npm run build" and commit the result)` (from `npm test` / `npm run build:check`) | Run `npm run build` and commit `dist/wiki/`. |
+| `has a typo (...), so the new items in it are left out` (update page, browser console) | A missing comma or quote in `src/js/outfitter-new-assets.js`. The Asset Helper's **Check new items** or `npm run validate` names the line. |
+| `Out of date (run "npm run build" and commit the result)` (from `npm test` / `npm run build:check`) | After changing the jQuery version: run `npm run build` and commit `vendor/jquery.min.js`. |
 
 ## 8. Undo a mistake
 
@@ -317,11 +315,11 @@ items after it and breaks existing links.
 | Problem | Likely cause and fix |
 | --- | --- |
 | A notice above the Outfitter says "newly added item could not be added" | A block has a problem; the notice (or the browser console, F12, or the Asset Helper's **Check new items**) says which. Everything else still works. |
-| The item shows the error picture and "could not be loaded" | Its sprite page / file is missing, misspelled (capital letters!) or damaged. On the wiki: `npm run wiki:sprites -- check --names <Name>`. |
+| The item shows the error picture and "could not be loaded" | Its sprite page / file is missing, misspelled (capital letters!) or damaged. On the wiki: run the sprite page tool (update page); it lists every missing page. |
 | Some animation frames are blank or jump | Frame counts or addon settings do not fit the sheet. Check the preview and step 5 of the Asset Helper. |
 | A change to `MediaWiki:Outfiter.js` is not on the wiki | Fandom has not approved it yet (Special:JSPages), or your browser has the old one: Ctrl+F5. Check `TibiaOutfitter.build` in the console (F12). |
 | A corrected sprite page still shows the old picture | Sprite pages may be cached for up to an hour (`wiki_cache_seconds`). |
-| The console says "The Outfitter stylesheet on this page is from another version" | `MediaWiki:Outfiter.css` does not match `MediaWiki:Outfiter.js`. Copy both from the same `dist/wiki/`. (The Outfitter still looks right; it uses its built-in copy.) |
+| The console says "The Outfitter stylesheet on this page is from another version" | `MediaWiki:Outfiter.css` is not from the same update as `MediaWiki:Outfiter.js` (normal while Fandom reviews a new script). Otherwise copy both from the update page again. (The Outfitter still looks right; it uses its built-in copy.) |
 | The console says "loaded twice" | Two things load `MediaWiki:Outfiter.js`; remove one (INSTALLATION.md, section 4.4). Harmless. |
 | The Asset Helper says "opened directly from disk" | Open it from `npm start` (or the GitHub page), not by double-clicking. |
 | `npm start` says the port is already used | `npm start -- 8081`. |
@@ -336,14 +334,16 @@ All paths are inside `Outfiter_Replacement/`.
 | --- | --- | --- |
 | `src/js/outfitter-new-assets.js` | **New** creatures, mounts and outfits (one block each) | **Yes** - add new items here |
 | `base64/<Folder>/<Name>.txt` | One sprite sheet per file (= the wiki page `Outfiter:<Folder>/<Name>`) | **Add** new files; replace only to fix a picture |
-| `src/js/outfitter-settings.js` | Zoom steps, where sprites come from, wiki cache time, sticky header, file comment | Yes, safe (then `npm run build`) |
+| `src/js/outfitter-settings.js` | Zoom steps, where sprites come from, wiki cache time, sticky header, file comment | Yes, safe |
 | `src/js/outfitter-assets.js` | All published items and their sprite rules | Only to fix an existing item (section 11) |
-| `src/css/outfitter.css` | The Outfitter's look | Only if you know CSS (then `npm run build`) |
+| `src/css/outfitter.css` | The Outfitter's look | Only if you know CSS |
 | `src/site/page.css`, `index.html` | The GitHub page around the Outfitter (header, footer) | Only for the GitHub page |
 | `src/js/outfitter-app.js`, `outfitter-boot.js`, `outfitter-asset-rules.js` | Program logic, wiki integration, shared checking rules | Developers only |
 | `src/images/` | Loading / error image and interface images (built into the files) | Replace only with an image of the same size |
-| `dist/wiki/` | **Built** - the files for the wiki | **Never by hand**: `npm run build` |
+| `src/css/legacy-wiki.css` | The stylesheet the wiki had before 2.0 (kept for the old script during the changeover) | No; it can be emptied once 2.0 is live on the wiki |
+| `dist/wiki/` | Made by `npm run build` on your computer (not committed) | Never |
 | `vendor/jquery.min.js` | jQuery for the GitHub page (copied by `npm run build`) | **Never** |
+| `tools/wiki-update/` | The update page | Use it; developers only |
 | `tools/asset-helper/` | The Asset Helper | Use it; developers only |
 | `scripts/`, `tests/` | Build, checker, tools, tests | Developers only |
 
@@ -359,15 +359,22 @@ Created automatically, never commit them (listed in `.gitignore`): `node_modules
 
 ### How it fits together
 
-- `scripts/lib/bundle.js` builds **one** ES5 script from `src/js/`: the data files
+- `scripts/lib/bundle-core.js` is the build. It runs in Node.js (`scripts/lib/bundle.js`:
+  `npm run build`, the local server, the tests) and in the browser (the standalone
+  page `index.html` through `src/site/standalone.js`, and the update page
+  `tools/wiki-update/`), and gives byte-for-byte the same files in both (tested).
+  So nothing built is committed, and a change on the GitHub website is live on the
+  GitHub page and on the update page without a build step.
+- It makes **one** ES5 script from `src/js/`: the data files
   (`outfitter-settings.js`, `outfitter-assets.js`, `outfitter-new-assets.js`,
   `outfitter-asset-rules.js`) run inside a private namespace (they assign
   `window.Outfiter...`, but there `window` is the namespace), then
   `outfitter-app.js` and `outfitter-boot.js`. Only `window.TibiaOutfitter`
   (`version`, `build`, `init`, `destroy`) becomes global. Images become data: URIs;
-  the stylesheet is built in as a fallback. The same `src/` always gives
-  byte-for-byte the same files: `npm run build:check` (part of `npm test`) fails when
-  `dist/wiki/` is out of date.
+  the stylesheet is built in as a fallback. A typo in `outfitter-new-assets.js` leaves
+  only the new items out (and is reported); a typo elsewhere stops the build.
+- The link templates (`linkTemplates()`) and the list of sprite pages
+  (`spritePages()`) are made from the item lists by the same file.
 - `outfitter-boot.js` decides where it runs: on a MediaWiki page (`mw.config` has
   `wgScript`) it waits for `mediawiki.util` and starts on `mw.hook('wikipage.content')`
   for every `#outfiter_container` in the content (again after a re-render, after
@@ -378,7 +385,13 @@ Created automatically, never commit them (listed in `.gitignore`): `node_modules
   lookup is inside its container, every event handler and timer is registered so
   `destroy()` removes it, no globals.
 - `src/css/outfitter.css`: every rule starts with `#outfiter_container` (exceptions:
-  `.outfiter_help_tip`, `.outfiter_template`, `html.outfiter-layout-*`). The layout
+  `.outfiter_help_tip`, `.outfiter_template`, `html.outfiter-layout-*`). The build
+  limits every rule to an Outfitter of exactly this build
+  (`#outfiter_container.ob-<build>`; the script puts `outfiter_v2 ob-<build>` on the
+  container), so a stylesheet of another version changes nothing, and appends
+  `src/css/legacy-wiki.css` limited to the old wiki script
+  (`:where(#outfiter_container:not(.outfiter_v2))`). That makes it safe to save the
+  stylesheet and the script at the same time on Fandom. The layout
   follows the container's width with container queries (`@container outfiter`):
   wide from 1151 px, narrow below, phone sizes below 589 and 469 px. The script reads
   `--outfiter-layout` to know which layout is shown. `--outfiter-css-build` tells the
@@ -390,7 +403,11 @@ Created automatically, never commit them (listed in `.gitignore`): `node_modules
 - The variable names in `src/js/outfitter-assets.js` (`outfiter_mount_names`, ...)
   are kept identical to TibiaWiki's `MediaWiki:Outfiter.js`, so
   `npm run compare:production` can compare them and data can be copied between the
-  two. `dist/wiki/Outfiter-Template-data.js` has all lists in the old format.
+  two. `npm run build` also writes `dist/wiki/Outfiter-Template-data.js`: all lists in
+  the old format.
+- Optional, not used on TibiaWiki today: `data-new-items-page="MediaWiki:<Name>.json"`
+  on `#outfiter_container` makes the script add the items listed on that JSON page
+  (same blocks as `outfitter-new-assets.js`, as JSON; MediaWiki namespace only).
 - Link and template parameters (`outfiter_def`, `outfiter_opt_names`, the colour
   table) are part of the public interface: changing a default changes what every
   existing link shows. `npm run compare:production` checks them against the live
@@ -415,21 +432,21 @@ rule tables below the lists change how a sheet is read:
 | `outfiter_f_suffix_inames`, `outfiter_f_names` | female file is `<Name>_Female.txt` / female version has another name |
 
 Copy the quotes and commas of the neighbouring lines exactly, then run
-`npm run validate` and `npm run build`.
+`npm run validate`.
 
 ### Commands
 
 | Command | What it does |
 | --- | --- |
 | `npm ci` | Install the exact tool versions from `package-lock.json` (once). |
-| `npm start` | Local server: GitHub page at http://localhost:8080/, wiki-like page at http://localhost:8080/wiki/Outfitter, Asset Helper, original Outfitter at `/original/` (scripts are built fresh on every request). |
-| `npm run build` | Writes `dist/wiki/` and `vendor/jquery.min.js`. |
-| `npm run build:check` | Fails if `dist/wiki/` does not match `src/`. |
+| `npm start` | Local server: GitHub page at http://localhost:8080/, update page at `/tools/wiki-update/`, Asset Helper at `/tools/asset-helper/`, wiki-like page at `/wiki/Outfitter` (options in `tests/harness/fandom.html`, e.g. `?js=legacy` for the old wiki script), original Outfitter at `/original/`. |
+| `npm run build` | Writes every wiki page into `dist/wiki/` (not committed) and `vendor/jquery.min.js`. |
+| `npm run build:check` | Fails if the build fails or `vendor/jquery.min.js` is not the installed jQuery. |
 | `npm run validate` | Checks every name, rule, block and sprite file. |
 | `npm run test:unit` | Unit tests (`node --test`). |
 | `npm run test:e2e` | Browser tests (Playwright, Chromium; desktop and phone sizes). Needs `npx playwright install chromium` once, or `PW_CHROMIUM_PATH=/path/to/chromium`. |
 | `npm test` | All of the above checks and tests. |
-| `npm run compare:production -- <file>` | Compares a saved live `MediaWiki:Outfiter.js` / `Template.js` with this version. |
+| `npm run compare:production -- <file>` | Compares a saved live `MediaWiki:Outfiter.js` / `Template.js` with this version (e.g. `tests/legacy/MediaWiki-Outfiter.js`). |
 | `npm run wiki:sprites -- check` | Checks the sprite pages on TibiaWiki (read-only); `upload` creates missing ones with a bot password (dry run unless `--write`). |
 
 The browser tests also run with other jQuery versions:

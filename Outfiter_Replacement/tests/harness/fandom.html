@@ -18,6 +18,10 @@
 
         Options (add to the address, e.g. /wiki/Outfitter?css=0&js=late):
           css=0           no MediaWiki:Outfiter.css (the script uses its built-in copy)
+          css=legacy      the stylesheet the wiki had before (src/css/legacy-wiki.css)
+                          instead of the new MediaWiki:Outfiter.css
+          js=legacy       the script the wiki had before (tests/legacy/), instead of
+                          the new MediaWiki:Outfiter.js
           js=late         load the script 1.5 s after the page is ready
           js=early        load the script while the page is still loading (before
                           MediaWiki fires wikipage.content)
@@ -47,7 +51,9 @@
         }());
         (function (H) {
             if (H.skin) { document.write('<link rel="stylesheet" href="/tests/harness/skin.css">'); }
-            if (H.css !== '0') {
+            if (H.css === 'legacy') {
+                document.write('<link rel="stylesheet" href="/src/css/legacy-wiki.css">');
+            } else if (H.css !== '0') {
                 document.write('<link rel="stylesheet" href="/w/index.php?title=MediaWiki:Outfiter.css&action=raw&ctype=text/css">');
             }
         }(window.HARNESS));
@@ -100,7 +106,8 @@
     <script src="/tests/harness/site-scripts.js"></script>
     <script>
         (function (H) {
-            var url = '/w/index.php?title=MediaWiki:Outfiter.js&action=raw&ctype=text/javascript';
+            var url = H.js === 'legacy' ? '/tests/legacy/MediaWiki-Outfiter.js' :
+                '/w/index.php?title=MediaWiki:Outfiter.js&action=raw&ctype=text/javascript';
             H.globalsBefore = Object.keys(window);
             H.scriptUrl = url;
             // replace the article with a fresh copy and tell the scripts (edit preview)

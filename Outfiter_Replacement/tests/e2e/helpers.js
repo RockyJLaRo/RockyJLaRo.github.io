@@ -5,14 +5,19 @@ const { expect } = require('@playwright/test');
 const { build } = require('../../scripts/lib/bundle');
 
 /**
- * Serve the Outfitter script built with other source texts, e.g.
+ * Give the standalone page other source texts, e.g.
  *   serveBundle(page, { 'js/outfitter-new-assets.js': 'window.OutfiterNewAssets = [...];' })
- * The data files are built into the one script, so this replaces what the original
- * tests did by intercepting js/outfitter-new-assets.js.
+ * The page builds the Outfitter from the files in src/ (src/site/standalone.js), so
+ * the files are replaced where it downloads them. The wiki-like page gets the script
+ * built by scripts/serve.js, so it is replaced there as a whole.
  */
 async function serveBundle(page, files) {
+    for (const rel of Object.keys(files)) {
+        await page.route('**/src/' + rel, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: files[rel] }));
+    }
     const js = build({ files }).js;
-    await page.route('**/dist/wiki/MediaWiki-Outfiter.js', (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: js }));
+    await page.route((url) => url.searchParams.get('title') === 'MediaWiki:Outfiter.js',
+        (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: js }));
 }
 
 /** Wait until the preview shows a finished render (not the loading/error image). */

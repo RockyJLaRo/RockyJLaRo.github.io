@@ -16,7 +16,7 @@
  * It reads every list called outfiter_... in the file (outfiter_mount_names = [...],
  * outfiter_creature_names, outfiter_names0/100/200, outfiter_sprites_..., ...) -
  * the file is parsed, not run - and compares it with src/js/outfitter-assets.js plus
- * the items in src/js/outfitter-new-assets.js (what dist/wiki/MediaWiki-Outfiter.js
+ * the items in src/js/outfitter-new-assets.js (what MediaWiki:Outfiter.js
  * contains).
  *
  * It also compares the link settings, which decide what an existing link or

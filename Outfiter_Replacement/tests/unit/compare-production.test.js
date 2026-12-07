@@ -44,7 +44,7 @@ test('reads the lists of an old-style wiki script without running it', () => {
 });
 
 test('also reads the data inside a built replacement script (window.OutfiterAssets = { ... })', () => {
-    const lists = extractLists(fs.readFileSync(path.join(ROOT, 'dist', 'wiki', 'MediaWiki-Outfiter.js'), 'utf8'));
+    const lists = extractLists(require('../../scripts/lib/bundle').build().js);
     const { lists: repl } = replacementLists(ROOT);
     // the built script holds the built-in lists; the new items are added when it runs
     assert.strictEqual(lists.outfiter_mount_names[1], repl.outfiter_mount_names[1]);

@@ -1,5 +1,0 @@
-<!-- The TibiaWiki Outfitter appears here. MediaWiki:Outfiter.js fills this element.
-     Keep the id; the stylesheet and the script look for it.
-     Optional: data-new-items-page="MediaWiki:Outfiter/NewItems.json" adds the items
-     listed on that page (see Outfiter_Replacement/INSTALLATION.md). -->
-<div id="outfiter_container">Loading the Outfitter... (it needs JavaScript)</div>

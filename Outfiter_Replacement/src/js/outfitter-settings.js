@@ -5,9 +5,9 @@
  *  Small adjustable values. If a value is removed or mistyped, the Outfitter
  *  falls back to the default shown in the comment.
  *
- *  This file is built into the one Outfitter script (scripts/build.js), so a
- *  change here needs "npm run build" and, on the wiki, a new
- *  MediaWiki:Outfiter.js (see INSTALLATION.md).
+ *  This file is built into the one Outfitter script: the GitHub page uses a change
+ *  at once; on TibiaWiki it needs a new MediaWiki:Outfiter.js from the update page
+ *  (see INSTALLATION.md).
  *
  *  Not here on purpose: the default outfit/colours. Shared links and
  *  {{Outfitter}} template code leave out values that equal the defaults, so

@@ -177,9 +177,21 @@ test.describe('mistakes in src/js/outfitter-new-assets.js only hide the broken i
         expect(errors).toEqual([]);
     });
 
-    // A syntax error in the file can no longer reach readers: the build stops with the
-    // file and line (tests/unit/build.test.js). What remains possible is a file that
-    // defines no list at all - then only the new items are missing.
+    // A typo (syntax error) in the file, e.g. made on the GitHub website: the page
+    // builds the Outfitter without the new items and says so; the update page refuses
+    // to hand out the wiki files until it is fixed (tests/e2e/wiki-update.spec.js).
+    test('a typo in the file only hides the new items', async ({ page }) => {
+        const errors = [];
+        page.on('pageerror', (err) => errors.push(err.message));
+        await serveBundle(page, { 'js/outfitter-new-assets.js': "window.OutfiterNewAssets = [\n    { type: 'mount' id: 300, name: 'X' }\n];\n" });
+        await page.goto('/?o=3');
+        await waitForRender(page);
+        await expect(page.locator('.outfiter_notice')).toContainText('did not load');
+        expect((await readState(page)).outfit).toBe('Knight');
+        expect(errors).toEqual([]);
+    });
+
+    // A file that defines no list at all: only the new items are missing.
     test('a file without the list shows a notice and the Outfitter still works', async ({ page }) => {
         await serveBundle(page, { 'js/outfitter-new-assets.js': '// the list was deleted by mistake\n' });
         await page.goto('/?o=3');

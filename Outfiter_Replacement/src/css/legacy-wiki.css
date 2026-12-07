@@ -1,0 +1,515 @@
+/*
+ * The stylesheet TibiaWiki had before this version (MediaWiki:Outfiter.css as of
+ * 7 December 2026), unchanged. The build puts it at the end of the new
+ * MediaWiki:Outfiter.css with every rule limited to the OLD script's Outfitter
+ * (:where(#outfiter_container:not(.outfiter_v2)) ...), so the new stylesheet can be
+ * saved at the same time as the new script: until Fandom has reviewed the new
+ * script, readers still get the old one, and it keeps its look. Once the new
+ * script is live everywhere, this file can be emptied (keep the file).
+ */
+/* general */
+.outfiter {
+  color: #c0c0c0;
+  font: 700 11px Verdana, Arial;
+  line-height: 13px;
+  text-align: left;
+  display: grid;
+  grid-template-columns: 165px 550px;
+  grid-template-rows: 238px 238px;
+  grid-template-areas:
+		"mount viewer"
+		"outfit viwer"
+		;
+	gap: 10px;
+}
+
+.outfiter .mselector {
+    grid-area: mount;
+}
+
+.outfiter .oselector {
+    grid-area: outfit;
+}
+
+.outfiter .viewer {
+    grid-area: viewer;
+    grid-row: 1/3;
+}
+
+.outfiter .hide {
+  height: 0;
+  overflow: hidden;
+}
+.outfiter .clear {
+  clear: both;
+}
+.outfiter label {
+  cursor: pointer;
+  display: block;
+}
+.outfiter label.sep {
+  margin-top: 13px;
+}
+.outfiter input[type="text"],
+.outfiter textarea,
+.outfiter button,
+.outfiter input[type="button"] {
+  border-radius: 0;
+  box-shadow: none;
+  color: #c0c0c0;
+  font-family: Verdana, Arial;
+  font-weight: 700;
+  outline: 0;
+  text-align: center;
+  vertical-align: bottom;
+}
+.outfiter input[type="text"][disabled],
+.outfiter textarea[disabled],
+.outfiter button[disabled],
+.outfiter input[type="button"][disabled] {
+  opacity: 0.6;
+}
+.outfiter input[type="text"],
+.outfiter textarea {
+  font-size: 9px;
+  line-height: 12px;
+  padding: 3px 0;
+}
+.outfiter button,
+.outfiter input[type="button"],
+.outfiter .button {
+  cursor: pointer;
+  display: inline-block;
+  height: auto;
+  line-height: 1;
+}
+
+.outfiter .no_pointer {
+  cursor: auto;
+}
+.outfiter .nbutton {
+  border: 1px solid;
+  box-sizing: border-box;
+  font-size: 8px;
+  height: auto;
+  line-height: 1;
+  padding: 5px 8px 5px 8px;
+}
+.outfiter .sep_line {
+  border-bottom: 1px solid #757575;
+  border-top: 1px solid #2a2a2a;
+  margin: 0 0 5px 0;
+}
+.outfiter .nbutton,
+.outfiter .outer_border,
+.outfiter .outer_border_no_bottom,
+.outfiter .dcolor_table * {
+  border-color: #757575 #2a2a2a #2a2a2a #757575;
+}
+.outfiter .radio_list_out,
+.outfiter .omain_wrap,
+.outfiter .divcheck,
+.outfiter .body_main_div,
+.outfiter .oitem_select_name,
+.outfiter input[type="text"],
+.outfiter textarea,
+.outfiter .nbutton:active,
+.outfiter .color_table_d_sel,
+.outfiter .anistep_step {
+  border: 1px solid;
+  border-color: #2a2a2a #757575 #757575 #2a2a2a;
+}
+.outfiter input[type="text"] {
+  border: 1px solid !important;
+  border-color: #2a2a2a #757575 #757575 #2a2a2a !important;
+}
+.outfiter.outfiter_loading label,
+.outfiter.outfiter_loading button,
+.outfiter.outfiter_loading input[type="button"],
+.outfiter.outfiter_loading .button {
+  cursor: default;
+}
+
+/* radio_list_wrap */
+.outfiter .radio_list_wrap {
+	width: 165px;
+}
+
+.outfiter .radio_list_wrap + .radio_list_wrap {
+  /*margin-top: 4px;*/
+}
+.outfiter .radio_list_wrap .sep_line {
+  margin-top: 5px;
+}
+.outfiter .radio_list_wrap .sep_line + .list_el {
+  margin-top: 0;
+}
+.outfiter .radio_list_cont {
+  width: 100%;
+}
+.outfiter .radio_list_out {
+  font-size: 10px;
+  line-height: 10px;
+  height: 219px;
+  overflow: auto;
+  padding: 0 0 3px 0;
+}
+.outfiter .list_el {
+  margin: 4px 0 0 0;
+  padding: 1px 3px 1px 3px;
+  position: relative;
+}
+.outfiter .list_el:first-child {
+  margin-top: 0;
+}
+
+.outfiter .list_el .t {
+  display: inline-block;
+  max-width: 92px;
+  vertical-align: middle;
+}
+
+.outfiter input[type="text"].omsearch {
+	text-align: left;
+    padding-left: 0.5em;
+    top: 0;
+    position: sticky;
+    z-index: 100;
+    width: 100%;
+}
+
+/* containers */
+.outfiter td {
+  vertical-align: top;
+}
+.outfiter .outer_border,
+.outfiter .outer_border_no_bottom {
+  border-style: solid;
+  border-width: 2px;
+}
+.outfiter .outer_border_no_bottom {
+  border-bottom: 0;
+}
+.outfiter .div2,
+.outfiter .div2_no_padding {
+  padding: 0 1px 1px 1px;
+}
+.outfiter .div2_no_padding {
+  padding: 0;
+  height: 100%;
+}
+.outfiter .div2_title {
+  color: #909090;
+  line-height: 14px;
+  text-align: center;
+}
+.outfiter .omain_wrap {
+  border-style: solid;
+  border-width: 1px;
+  box-sizing: content-box;
+  padding: 12px 9px 1px 10px;
+  width: 522px;
+}
+.outfiter .omain_wrap_left,
+.outfiter .omain_wrap_right {
+  box-sizing: border-box;
+  float: left;
+  padding: 0 3px 0 2px;
+  width: 197px;
+}
+.outfiter .omain_wrap_right {
+  width: 325px;
+}
+.outfiter .omain_cont_left {
+  box-sizing: border-box;
+}
+.outfiter .omain_cont_left + .omain_cont_left {
+  padding: 6px 0 0 0;
+}
+
+/* inner */
+.outfiter .divtitle {
+  margin: 0 0 5px 0;
+  text-align: center;
+}
+.outfiter .divcheck {
+  color: inherit;
+  line-height: 12px;
+  margin: 0 0 5px 0;
+  padding: 4px 3px 4px 3px;
+  position: relative;
+  vertical-align: baseline;
+}
+.outfiter .divcheck.disabled {
+  color: #707070;
+}
+.outfiter .darkchk,
+.outfiter .darkrad {
+  cursor: pointer;
+  height: 1px;
+  margin: 0;
+  opacity: 0.01;
+  position: absolute;
+  vertical-align: bottom;
+  width: 1px;
+}
+.outfiter .darkchk + .darkchk_in,
+.outfiter .darkrad + .darkrad_in {
+  background-color: transparent;
+  background-position: left top;
+  display: inline-block;
+  height: 12px;
+  margin: 0 4px 0 0;
+  vertical-align: bottom;
+  width: 12px;
+}
+.outfiter .darkchk:checked + .darkchk_in {
+  background-position: left -12px;
+}
+.outfiter .darkchk:checked:disabled + .darkchk_in {
+  background-position: left -24px;
+}
+.outfiter .darkrad + .darkrad_in {
+  background-position: right top;
+  vertical-align: middle;
+}
+.outfiter .darkrad:checked + .darkrad_in {
+  background-position: right -12px;
+}
+.outfiter .darkrad:checked:disabled + .darkrad_in {
+  background-position: right -24px;
+}
+.outfiter .body_main_div {
+  box-sizing: border-box;
+  height: 192px;
+  margin: 0 0 5px 0;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  text-align: center;
+  width: 320px;
+}
+.outfiter .body_main {
+  left: 50%;
+  position: absolute;
+  top: 32px;
+  transform: translateX(-50%);
+  vertical-align: bottom;
+}
+.outfiter .body_main.body_main_with_floor {
+  top: 0;
+}
+.outfiter .leftb,
+.outfiter .rightb {
+  background-color: #757575;
+  border: 0;
+  height: 20px;
+  width: 20px;
+}
+.outfiter .leftb[disabled],
+.outfiter .rightb[disabled] {
+  opacity: 0.6;
+}
+.outfiter .leftb {
+  background-position: left top;
+}
+.outfiter .leftb:active {
+  background-position: right top;
+}
+.outfiter .rightb {
+  background-position: left -20px;
+}
+.outfiter .rightb:active {
+  background-position: right -20px;
+}
+.outfiter .tleftb {
+  background-position: left -40px;
+  bottom: 1px;
+  left: 1px;
+  position: absolute;
+}
+.outfiter .tleftb:active {
+  background-position: right -40px;
+}
+.outfiter .trightb {
+  background-position: left -60px;
+  bottom: 1px;
+  position: absolute;
+  right: 1px;
+}
+.outfiter .trightb:active {
+  background-position: right -60px;
+}
+.outfiter .oitem_select_cont {
+  display: block;
+  margin: 0 0 5px 0;
+}
+.outfiter .oitem_select_cont .leftb {
+  float: left;
+  margin: 1px 0;
+}
+.outfiter .oitem_select_cont .rightb {
+  float: right;
+  margin: 1px 0;
+}
+.outfiter .oitem_select_name {
+  display: block;
+  line-height: 12px;
+  margin: 0 25px;
+  padding: 4px 0;
+  text-align: center;
+}
+.outfiter .colourise_cont {
+  margin: 0 0 5px 0;
+  text-align: center;
+}
+.outfiter .colourise_title {
+  float: left;
+  padding: 4px 0 3px 0;
+  vertical-align: middle;
+}
+.outfiter .colourise_copy {
+  float: right;
+  min-width: 89px;
+}
+.outfiter .colourise_item {
+  display: inline-block;
+  padding: 2px 2px 2px 3px;
+  position: relative;
+  white-space: nowrap;
+}
+.outfiter .colourise_item.disabled {
+  color: #707070;
+}
+.outfiter .colourise_item .t {
+  display: inline-block;
+  vertical-align: middle;
+}
+.outfiter .colors_cont {
+  margin: 0 auto 5px auto;
+  width: 254px;
+}
+.outfiter .color_tab {
+  background: none;
+  border: 0;
+  box-sizing: border-box;
+  float: left;
+  font-size: 8px;
+  line-height: 10px;
+  margin: 0 0 0 -1px;
+  padding: 0;
+  position: relative;
+  width: 64px;
+  z-index: 0;
+}
+.outfiter .color_tab:first-child {
+  margin-left: 0;
+}
+.outfiter .color_tab:nth-child(2) {
+  z-index: 3;
+}
+.outfiter .color_tab:nth-child(3) {
+  z-index: 2;
+}
+.outfiter .color_tab:nth-child(4) {
+  z-index: 1;
+}
+.outfiter .color_tab.sel {
+  z-index: 10;
+}
+.outfiter .color_tab:disabled {
+  opacity: 1;
+}
+.outfiter .color_tab_in {
+  box-sizing: border-box;
+  display: block;
+  padding: 2px 0 4px 0;
+  width: 100%;
+}
+.outfiter .dcolor_table_out {
+  box-sizing: content-box;
+  margin: -2px 0 0 0;
+  padding: 2px 1px 1px 1px;
+  position: relative;
+  width: 248px;
+  z-index: 5;
+}
+.outfiter .dcolor_table {
+  line-height: 8px;
+  position: relative;
+  width: 247px;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto auto;
+  grid-gap: 0px;
+}
+.outfiter .dcolor_table * {
+  border-style: solid;
+  border-width: 2px;
+  display: inline-block;
+  height: 8px;
+  margin: 0 0 1px 1px;
+  width: 8px;
+}
+.outfiter .color_table_d_sel {
+  position: relative;
+}
+.outfiter .color_table_d_sel::after {
+  border: 1px solid #fff;
+  content: ' ';
+  height: 12px;
+  left: -3px;
+  position: absolute;
+  top: -3px;
+  width: 12px;
+}
+.outfiter .charn_cont {
+  margin: 0 0 5px 0;
+}
+.outfiter .charn_title {
+  float: left;
+  padding: 4px 0 3px 0;
+}
+.outfiter .charn {
+  box-sizing: border-box;
+  width: 92px;
+}
+.outfiter .charn,
+.outfiter .use_name,
+.outfiter .clear_name {
+  float: right;
+  margin: 0 0 0 5px;
+}
+.outfiter .url_input_cont {
+  margin: 0 0 5px 0;
+}
+.outfiter .url_input_text {
+  float: left;
+  line-height: 14px;
+  padding: 3px 0;
+}
+.outfiter .url_input_out {
+  display: block;
+  overflow: hidden;
+}
+.outfiter .url_input {
+  box-sizing: border-box;
+  width: 100%;
+}
+.outfiter .anistep_step_cont {
+  text-align: left;
+}
+.outfiter .anistep_step {
+  display: inline-block;
+}
+.outfiter .template_code_code_cont {
+  margin: 4px 0;
+}
+.outfiter .template_code_code {
+  display: block;
+  margin: 0 auto;
+  max-width: 600px;
+  padding: 3px;
+  text-align: left;
+  width: 100%;
+}

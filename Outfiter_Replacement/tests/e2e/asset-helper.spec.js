@@ -82,10 +82,13 @@ test('creature: checks, preview, sprite file and block', async ({ page }) => {
     expect(sprite.error).toBeUndefined();
     expect(sprite.base64).toBe(pngOf('Creature', 'Rat').toString('base64'));
     expect(await blockEntry(page)).toEqual({ type: 'creature', id, name: 'Test_Creature' });
-    // on TibiaWiki: the sprite page to create, and the same block as JSON for MediaWiki:Outfiter/NewItems.json
-    await expect(page.locator('#steps-web a').first()).toHaveAttribute('href', 'https://tibia.fandom.com/wiki/Outfiter:Creature/Test_Creature?action=edit');
-    await expect(page.locator('#steps-web a').first()).toHaveText('Outfiter:Creature/Test Creature');
-    expect(JSON.parse(await page.locator('#entry-json').inputValue())).toEqual({ type: 'creature', id, name: 'Test_Creature' });
+    // on the GitHub website: where to upload the file and paste the block
+    await expect(page.locator('#steps-web a').nth(0)).toHaveAttribute('href', /\/upload\/main\/Outfiter_Replacement\/base64\/Creature$/);
+    await expect(page.locator('#steps-web a').nth(1)).toHaveAttribute('href', /\/edit\/main\/Outfiter_Replacement\/src\/js\/outfitter-new-assets\.js$/);
+    // on TibiaWiki: the sprite page to create, then the update page
+    const wikiLink = page.locator('#steps-web a', { hasText: 'Outfiter:Creature/Test Creature' });
+    await expect(wikiLink).toHaveAttribute('href', 'https://tibia.fandom.com/wiki/Outfiter:Creature/Test_Creature?action=edit');
+    await expect(page.locator('#steps-web a', { hasText: 'update page' })).toHaveAttribute('href', '../wiki-update/');
     // in the project
     await expect(page.locator('#steps-local a').first()).toHaveAttribute('href', /\/tree\/main\/Outfiter_Replacement\/base64\/Creature$/);
     await expect(page.locator('#steps-local')).toContainText('node scripts/add-asset.js --type creature --name Test_Creature');

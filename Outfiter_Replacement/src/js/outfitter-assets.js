@@ -11,7 +11,7 @@
  *  This file holds all published creatures, mounts and outfits: their names
  *  (= IDs) and the rules for reading their sprite sheets. There is no program
  *  logic in it. Edit it only to fix an existing item, or to move finished items
- *  over from src/js/outfitter-new-assets.js (see docs/MAINTAINING.md, "Advanced").
+ *  over from src/js/outfitter-new-assets.js (see docs/MAINTAINING.md, "Fixing an existing item").
  *  After every change run the checker:  npm run validate
  *
  *  HOW IDs WORK

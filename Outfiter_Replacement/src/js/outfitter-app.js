@@ -5,10 +5,10 @@
  *  The Outfitter itself: builds the interface inside one container element and
  *  draws the selected outfit / mount / creature.
  *
- *  This file is not loaded on its own. scripts/build.js wraps it, together with
- *  the data files and src/js/outfitter-boot.js, into ONE script
- *  (dist/wiki/MediaWiki-Outfiter.js = dist/site/outfitter.js). Inside that
- *  wrapper two names are provided:
+ *  This file is not loaded on its own. The build (scripts/lib/bundle-core.js)
+ *  wraps it, together with the data files and src/js/outfitter-boot.js, into ONE
+ *  script (MediaWiki:Outfiter.js; the standalone page builds the same in the
+ *  browser). Inside that wrapper two names are provided:
  *    $   - jQuery (the page's own copy: MediaWiki's on the wiki)
  *    ns  - the bundle's private namespace. The data files put their lists there
  *          (ns.OutfiterSettings, ns.OutfiterAssets, ns.OutfiterNewAssets,
@@ -3430,7 +3430,7 @@ ns.createOutfiter = function (outfiter_root, env) {
                 // help tips for the ? icons (shown next to the icon; works on hover/click)
                 (function () {
                     // appended to <body> so no overflow:hidden box clips it; removed by destroy()
-                    var $tip = $('<div class="outfiter_help_tip" role="tooltip" />').appendTo('body'),
+                    var $tip = $('<div class="outfiter_help_tip" role="tooltip" />').addClass(env.scope_class || '').appendTo('body'),
                         hideTimer = null,
                         activeEl = null,
                         showTip = function (el) {

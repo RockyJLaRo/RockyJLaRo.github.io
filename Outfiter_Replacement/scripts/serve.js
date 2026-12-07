@@ -8,6 +8,8 @@
  *
  * What it serves (everything from this folder, Outfiter_Replacement/):
  *   /                               the standalone (GitHub-style) page, index.html
+ *                                   (it builds the Outfitter from src/ in the browser)
+ *   /tools/wiki-update/             the update page: every TibiaWiki page to copy
  *   /dist/wiki/MediaWiki-Outfiter.js and .css
  *                                   built fresh from src/ on every request, so an
  *                                   edit shows after a reload (no "npm run build"
@@ -22,6 +24,8 @@
  *                                   other titles -> tests/harness/wiki/<Title>.txt
  *                                   (":" and "/" written as "__"), else 404
  *   /wiki/<Title>                   the wiki-like test page (same as /tests/harness/fandom.html)
+ *   /wiki/base64/...                base64/... (where the old wiki script in tests/legacy/
+ *                                   looks for sprites when it is not on tibia.fandom.com)
  *   /original/...                   the original Outfitter in the folder above
  *                                   (repository root), for side-by-side comparison
  *
@@ -143,6 +147,12 @@ const server = http.createServer((req, res) => {
         serveWikiRaw(res, url.searchParams.get('title'), url.searchParams);
         return;
     }
+    // the old wiki script (tests/legacy/), away from tibia.fandom.com, reads its
+    // sprites from base64/<Folder>/<Name>.txt next to the page: /wiki/base64/...
+    if (urlPath.startsWith('/wiki/base64/')) {
+        serveFile(res, ROOT, urlPath.slice('/wiki'.length));
+        return;
+    }
     // any other wiki page: the wiki-like test page (so a share link such as
     // /wiki/Outfitter?o=3 opens the Outfitter there, as it would on TibiaWiki)
     if (urlPath.startsWith('/wiki/') && !url.searchParams.has('action')) {
@@ -196,6 +206,7 @@ server.on('error', (err) => {
 
 server.listen(PORT, () => {
     console.log('Outfitter running at http://localhost:' + PORT + '/  (press Ctrl+C to stop)');
-    console.log('  wiki-like test page: http://localhost:' + PORT + '/wiki/Outfitter');
+    console.log('  update page:         http://localhost:' + PORT + '/tools/wiki-update/');
     console.log('  Asset Helper:        http://localhost:' + PORT + '/tools/asset-helper/');
+    console.log('  wiki-like test page: http://localhost:' + PORT + '/wiki/Outfitter');
 });
