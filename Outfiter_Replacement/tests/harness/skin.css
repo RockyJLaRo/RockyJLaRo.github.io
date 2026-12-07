@@ -1,0 +1,101 @@
+/*
+ * A wiki skin for the wiki-like test page (tests/harness/fandom.html).
+ *
+ * NOT Fandom's stylesheet. It has the page structure of a Fandom article (top
+ * navigation, sticky header, content column with a right rail) and, on purpose,
+ * the kind of general rules a wiki skin has for buttons, inputs, images, labels and
+ * paragraphs, which an embedded app must not inherit. The Outfitter has to look
+ * exactly like the standalone page anyway (tests/e2e/fandom.spec.js compares them).
+ */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+    margin: 0;
+    background: #1b1b1b;
+    color: #dcdcdc;
+    font-family: Rubik, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.625;
+}
+a { color: #e9a65c; }
+img { max-width: 100%; height: auto; vertical-align: middle; border: 0; }
+button, input, select, textarea { font: inherit; }
+button {
+    min-height: 36px;
+    padding: 0 18px;
+    border: 1px solid #e9a65c;
+    border-radius: 3px;
+    background: #e9a65c;
+    color: #000;
+    font-weight: 600;
+    letter-spacing: .25px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+input[type="text"], input[type="search"], input[type="number"], textarea, select {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #555;
+    border-radius: 3px;
+    background: #222;
+    color: #ddd;
+}
+input[type="checkbox"], input[type="radio"] { margin: 0 6px 0 0; }
+label { font-weight: bold; cursor: pointer; }
+pre { white-space: pre-wrap; }
+h1, h2, h3 { font-weight: 500; line-height: 1.2; }
+.mw-parser-output p { margin: .4em 0 1em; }
+.mw-parser-output ul { margin: 0 0 1em 1.6em; list-style: square; }
+.mw-parser-output img, .mw-parser-output canvas { max-width: 100%; }
+.mw-parser-output div { line-height: 1.625; }
+
+/* page structure */
+.global-top-navigation {
+    height: 56px;
+    padding: 0 24px;
+    background: #000;
+    color: #fff;
+    line-height: 56px;
+}
+.fandom-sticky-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 300;
+    height: 46px;
+    padding: 0 24px;
+    background: #000;
+    color: #fff;
+    line-height: 46px;
+    transform: translateY(-100%);
+    transition: transform .3s;
+}
+.fandom-sticky-header.is-visible { transform: none; }
+.page {
+    display: flex;
+    gap: 36px;
+    max-width: 1596px;
+    margin: 0 auto;
+    padding: 24px 36px;
+}
+.page__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 24px;
+    background: #262626;
+}
+.page__right-rail {
+    flex: 0 0 300px;
+    min-height: 600px;
+    padding: 18px;
+    background: #2b2b2b;
+}
+.page-header__title { margin: 0 0 18px; font-size: 36px; }
+.global-footer { padding: 36px; background: #000; color: #999; }
+
+/* options of the test page (see fandom.html) */
+body.harness-full .page__right-rail { display: none; }
+body.harness-overflow .page__main { overflow: hidden; }
+body.harness-nosticky .fandom-sticky-header { display: none; }

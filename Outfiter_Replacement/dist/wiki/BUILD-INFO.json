@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "build": "e1001b053994",
+  "css_build": "ob-9a043ff3a40a",
+  "files": {
+    "MediaWiki-Outfiter.js": {
+      "page": "MediaWiki:Outfiter.js",
+      "bytes": 456482,
+      "sha256": "67fe8d40541b7081306e8fcc95bb51514d5d6644ef318ec8bfbbed13732941ef"
+    },
+    "MediaWiki-Outfiter.css": {
+      "page": "MediaWiki:Outfiter.css",
+      "bytes": 83357,
+      "sha256": "8c155f868e7c0ad43aab9d671fa1146e92f96ac52c379653f0e6e66b6f0f1506"
+    }
+  }
+}

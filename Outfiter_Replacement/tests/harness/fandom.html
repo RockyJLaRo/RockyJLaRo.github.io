@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" class="client-nojs">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outfitter | TibiaWiki-like test page</title>
+    <link rel="icon" href="data:,">
+    <!--
+        A test page that imitates a TibiaWiki (Fandom) article with the Outfitter on it.
+        Open it with "npm start" at http://localhost:8080/wiki/Outfitter (or
+        /tests/harness/fandom.html). What it imitates and what it cannot: README.md
+        in this folder. The files are loaded the way the wiki loads them:
+          MediaWiki:Outfiter.css  /w/index.php?title=MediaWiki:Outfiter.css&action=raw&ctype=text/css
+          MediaWiki:Outfiter.js   /w/index.php?title=MediaWiki:Outfiter.js&action=raw&ctype=text/javascript
+          sprite pages            /w/index.php?title=Outfiter:<Folder>/<Name>&action=raw&...
+        (scripts/serve.js answers these from the project's files.)
+
+        Options (add to the address, e.g. /wiki/Outfitter?css=0&js=late):
+          css=0           no MediaWiki:Outfiter.css (the script uses its built-in copy)
+          js=late         load the script 1.5 s after the page is ready
+          js=early        load the script while the page is still loading (before
+                          MediaWiki fires wikipage.content)
+          js=twice        load the script twice
+          js=0            do not load the script
+          container=0     no Outfitter element on the page
+          newitems=<page> add data-new-items-page="<page>" to the Outfitter element
+          width=full      no right rail (wider content column)
+          overflow=hidden the content column hides overflow (breaks position: sticky)
+          sticky=0        no sticky header
+          skin=0          no skin stylesheet
+    -->
+    <script>
+        window.HARNESS = (function () {
+            var q = new URLSearchParams(window.location.search);
+            return {
+                css: q.get('css') || '1',
+                js: q.get('js') || 'normal',
+                container: q.get('container') !== '0',
+                newItems: q.get('newitems') || '',
+                width: q.get('width') || '',
+                overflow: q.get('overflow') || '',
+                sticky: q.get('sticky') !== '0',
+                skin: q.get('skin') !== '0',
+                globalsBefore: null
+            };
+        }());
+        (function (H) {
+            if (H.skin) { document.write('<link rel="stylesheet" href="/tests/harness/skin.css">'); }
+            if (H.css !== '0') {
+                document.write('<link rel="stylesheet" href="/w/index.php?title=MediaWiki:Outfiter.css&action=raw&ctype=text/css">');
+            }
+        }(window.HARNESS));
+    </script>
+</head>
+
+<body class="mediawiki ltr skin-fandomdesktop ns-0 page-Outfitter rootpage-Outfitter">
+    <div class="global-top-navigation">TibiaWiki-like test page (not Fandom)</div>
+    <div class="fandom-sticky-header">Sticky header</div>
+    <div class="main-container">
+        <div class="page has-right-rail">
+            <main class="page__main" id="content">
+                <div class="page-header">
+                    <h1 class="page-header__title" id="firstHeading">Outfitter</h1>
+                </div>
+                <div id="mw-content-text" class="mw-body-content">
+                    <div class="mw-parser-output">
+                        <p>The <b>Outfitter</b> lets you preview, colour and download outfits, mounts and creatures.
+                            This paragraph and the list below stand for the wiki text around it.</p>
+                        <div id="outfiter_container">Loading the Outfitter... (it needs JavaScript)</div>
+                        <h2>See also</h2>
+                        <ul>
+                            <li><a href="#">Outfits</a></li>
+                            <li><a href="#">Mounts</a></li>
+                        </ul>
+                        <p style="height: 600px">(more article text)</p>
+                    </div>
+                </div>
+            </main>
+            <aside class="page__right-rail">Right rail</aside>
+        </div>
+    </div>
+    <footer class="global-footer">Footer</footer>
+
+    <script>
+        (function (H) {
+            var body = document.body, el = document.getElementById('outfiter_container');
+            if (H.width === 'full') { body.className += ' harness-full'; }
+            if (H.overflow === 'hidden') { body.className += ' harness-overflow'; }
+            if (!H.sticky) { body.className += ' harness-nosticky'; }
+            if (!H.container) { el.parentNode.removeChild(el); }
+            else if (H.newItems) { el.setAttribute('data-new-items-page', H.newItems); }
+            // keep a copy of the article to "re-render" it (like the edit preview does)
+            H.articleHtml = document.querySelector('#mw-content-text').innerHTML;
+        }(window.HARNESS));
+    </script>
+    <!-- MediaWiki's own jQuery, then the imitation of MediaWiki and of other wiki scripts -->
+    <script src="/vendor/jquery.min.js"></script>
+    <script src="/tests/harness/mw-stub.js"></script>
+    <script src="/tests/harness/site-scripts.js"></script>
+    <script>
+        (function (H) {
+            var url = '/w/index.php?title=MediaWiki:Outfiter.js&action=raw&ctype=text/javascript';
+            H.globalsBefore = Object.keys(window);
+            H.scriptUrl = url;
+            // replace the article with a fresh copy and tell the scripts (edit preview)
+            H.rerender = function () {
+                $('#mw-content-text').html(H.articleHtml);
+                window.mw.hook('wikipage.content').fire($('#mw-content-text'));
+            };
+            if (H.js === '0') { return; }
+            if (H.js === 'early') {
+                document.write('<script src="' + url + '"><\/script>');
+                return;
+            }
+            // like importArticles / mw.loader.load: added after the page is ready, async
+            $(function () {
+                if (H.js === 'late') { window.setTimeout(function () { window.mw.loader.load(url); }, 1500); return; }
+                window.mw.loader.load(url);
+                if (H.js === 'twice') { window.mw.loader.load(url + '&again=1'); }
+            });
+        }(window.HARNESS));
+    </script>
+</body>
+
+</html>
