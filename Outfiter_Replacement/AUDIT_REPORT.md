@@ -74,15 +74,15 @@ Contents:
 | --- | --- | --- |
 | `@playwright/test` (dev) | 1.56.1 (latest is 1.65.2) | 1.65.2 |
 | `acorn` (dev) | - | 8.19.0 (latest): ES5 check of the build, parsing of the live script |
-| `jquery` | vendored 3.7.0 file | 3.7.1 from npm, copied to `vendor/` by the build (standalone page only) |
+| `jquery` | vendored 3.7.0 file | 3.8.0 (latest 3.x) from npm, copied to `vendor/` by the build (standalone page only) |
 | Node.js (`engines`) | >= 18 (end-of-life since April 2025) | >= 22 (20 is end-of-life since April 2026; the CI already uses 22) |
 | `npm audit` | 0 vulnerabilities | 0 vulnerabilities |
-| `npm outdated` | `@playwright/test` | `jquery` 3.7.1 (latest 4.1.0) - kept on purpose, see below |
+| `npm outdated` | `@playwright/test`; the vendored jQuery is also behind | `jquery` 3.8.0 (latest 4.1.0) - kept on the 3.x line on purpose, see below |
 
 - jQuery: on the wiki the Outfitter uses MediaWiki's own jQuery (MediaWiki ships the
-  3.x line). The standalone page keeps 3.7.1, the last 3.x release, so local testing
-  matches the wiki. The browser suite also passes with 3.6.4, 3.8.0 and 4.1.0
-  (section 10).
+  3.x line). The standalone page uses 3.8.0, the latest 3.x release (17 November
+  2026), so local testing matches the wiki's line. The browser suite also passes with
+  3.6.4, 3.7.1 and 4.1.0 (section 10).
 - All versions are pinned exactly; `package-lock.json` is committed; `npm ci` from a
   clean state installs 5 packages and reports 0 vulnerabilities.
 - The replacement has **no runtime dependency** besides the wiki's jQuery and
@@ -261,9 +261,9 @@ Playwright 1.65.2), after `rm -rf node_modules && npm ci`:
 | `npm run validate` | 0 errors, 1 warning (Vampiric_Essence, section 6) |
 | `npm run build:check` | up to date (version 2.0.0, build `e1001b053994`) |
 | `npm run test:unit` | **60/60 passed** (add-asset 12, asset rules 7, build 13, production comparison 6, checker 16, sprite pages 6) |
-| `npm run test:e2e` | **181/181 passed** in 1.5 min |
-| `npm test` (all of the above) | passed, 1 min 40 s |
-| Browser suite with jQuery 3.6.4, 3.8.0, 4.1.0 (`OUTFITTER_JQUERY_FILE`) | 181/181 passed with each |
+| `npm run test:e2e` | **181/181 passed** in 1.4 min (standalone page with jQuery 3.8.0) |
+| `npm test` (all of the above) | passed |
+| Browser suite with jQuery 3.6.4, 3.7.1, 4.1.0 (`OUTFITTER_JQUERY_FILE` / earlier default) | 181/181 passed with each |
 | Loader code of INSTALLATION.md 4.4 (both variants, taken from the document) on the wiki-like page | starts the Outfitter with `MediaWiki:Outfiter.css` loaded on a page with `#outfiter_container`; requests nothing on a page without it. Fandom's real `importArticles` was not available; a stand-in that loads the pages with `action=raw` was used |
 | `npm run compare:production` against the original's `js/outfitter.js` and `js/outfitter-assets.js`, and against the first commit | original: no differences; first commit: the corrections listed in section 6 |
 | Folder copied alone (outside the repository), `npm ci && npm test` | passed: 58 unit + 145 browser tests; the 2 + 36 tests that compare with the original were skipped as designed |
@@ -300,6 +300,7 @@ The browser tests (`tests/e2e/`):
 
 The original was not changed, as asked. Small improvements it could take over from
 the replacement if wanted: Playwright 1.65.2 and Node >= 22 in `package.json`;
+jQuery 3.8.0 instead of the vendored `js/vendor/jquery-3.7.0.min.js`;
 `.eq()` instead of `:eq()` (`js/outfitter.js:3127`); the in-page message instead of
 `alert()` (`js/outfitter.js:3140`); scoping `.list_el:hover` under `.outfiter`
 (`css/outfitter.css:269, 1129`); a look at the `Vampiric_Essence` frame counts. The

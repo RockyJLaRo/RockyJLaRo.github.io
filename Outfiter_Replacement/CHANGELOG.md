@@ -107,7 +107,7 @@ replacement for TibiaWiki's `MediaWiki:Outfiter.js` / `MediaWiki:Outfiter.css`.
 ### Dependencies and tooling
 
 - `@playwright/test` 1.56.1 -> 1.65.2; new dev dependencies `acorn` 8.19.0 (parsing
-  for the ES5 check and the production comparison) and `jquery` 3.7.1 (the standalone
+  for the ES5 check and the production comparison) and `jquery` 3.8.0 (the standalone
   page's copy, was a vendored 3.7.0). No runtime dependency on the wiki besides its
   own jQuery and `mediawiki.util`.
 - Node.js 22 or newer (was 18; 18 and 20 are end-of-life).

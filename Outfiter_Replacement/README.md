@@ -93,7 +93,7 @@ src/site/page.css           header and footer of the standalone page (not on the
 src/images/                 loading / error image and interface images (built in)
 base64/<Folder>/<Name>.txt  sprite sheets (= the wiki pages Outfiter:<Folder>/<Name>)
 dist/wiki/                  BUILT files for the wiki (npm run build; never edit)
-vendor/jquery.min.js        jQuery 3.7.1 for the standalone page (the wiki has its own)
+vendor/jquery.min.js        jQuery 3.8.0 for the standalone page (the wiki has its own)
 tools/asset-helper/         the Asset Helper page
 scripts/                    build, local server, checker, add-asset, sprite file
                             converter, production comparison, wiki sprite check/upload
