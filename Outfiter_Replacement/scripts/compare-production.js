@@ -19,11 +19,18 @@
  * the items in src/js/outfitter-new-assets.js (what dist/wiki/MediaWiki-Outfiter.js
  * contains).
  *
+ * It also compares the link settings, which decide what an existing link or
+ * {{Outfitter}} template code shows: the default options (outfiter_def,
+ * outfiter_def_template - a link leaves out every value that equals its default),
+ * the option names (outfiter_opt_names, outfiter_opt_namesr) and the colour table
+ * (outfiter_color_t - c1=20 is a position in it). These come from
+ * src/js/outfitter-app.js.
+ *
  * Exit code: 0 = every item of the live lists is in the replacement under the same
- * ID with the same settings (the replacement may have more; items whose name was
- * corrected are listed, because their sprite page name changes); 1 = something
- * would be lost, renumbered or changed (listed); 2 = the file could not be read or
- * has no lists.
+ * ID with the same settings, and the link settings match (the replacement may have
+ * more; items whose name was corrected are listed, because their sprite page name
+ * changes); 1 = something would be lost, renumbered or changed (listed); 2 = the
+ * file could not be read or has no lists.
  */
 'use strict';
 
@@ -40,11 +47,27 @@ function replacementLists(root) {
     for (const rel of ['src/js/outfitter-assets.js', 'src/js/outfitter-new-assets.js']) {
         vm.runInContext(fs.readFileSync(path.join(root, rel), 'utf8'), sandbox, { filename: rel });
     }
-    const rules = require(path.join(root, 'src', 'js', 'outfitter-asset-rules.js'));
+    const rules = require(path.resolve(root, 'src', 'js', 'outfitter-asset-rules.js'));
     const A = JSON.parse(JSON.stringify(sandbox.window.OutfiterAssets));
     const merged = rules.mergeNewAssets(A, JSON.parse(JSON.stringify(sandbox.window.OutfiterNewAssets || [])));
+    // the link settings live in the app itself
+    const app = extractLists(fs.readFileSync(path.join(root, 'src', 'js', 'outfitter-app.js'), 'utf8'));
+    for (const name of Object.keys(LINK_SETTINGS)) {
+        if (!Object.prototype.hasOwnProperty.call(app, name)) { throw new Error(`src/js/outfitter-app.js: ${name} not found`); }
+        A[name] = app[name];
+    }
     return { lists: A, problems: merged.problems.map((p) => p.message) };
 }
+
+// Settings that decide what existing links and template code show, and why a
+// difference matters.
+const LINK_SETTINGS = {
+    outfiter_def: 'links that leave out this option show something else',
+    outfiter_def_template: '{{Outfitter}} template code that leaves out this option shows something else',
+    outfiter_opt_names: 'links that use this option name stop working',
+    outfiter_opt_namesr: 'links that use this option name stop working',
+    outfiter_color_t: 'links with this colour number show another colour'
+};
 
 /** A literal from the parsed file as a plain value (anything else: undefined). */
 function literalValue(node) {
@@ -105,6 +128,7 @@ function extractLists(source) {
 }
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const why = (name) => (LINK_SETTINGS[name] ? ` - ${LINK_SETTINGS[name]}` : '');
 
 /** Edit distance (number of letters to add, remove or change). */
 function distance(a, b) {
@@ -137,7 +161,8 @@ const MOVED_TO_PROPS = { outfiter_sprites_creature_standing: 'standing', outfite
 
 /**
  * Compare the live lists with the replacement's. Only the item lists the
- * replacement has (src/js/outfitter-assets.js) are compared; other outfiter_...
+ * replacement has (src/js/outfitter-assets.js) and the link settings
+ * (LINK_SETTINGS) are compared; other outfiter_...
  * variables of the live script (its working variables, e.g. outfiter_GET) are
  * listed in "ignored". Returns { problems, renamed, moved, added, ignored, notInLive, compared }.
  */
@@ -156,8 +181,8 @@ function compare(live, replacement) {
             for (let i = 0; i < a.length; i++) {
                 if (i >= b.length) { result.problems.push(`${name}[${i}] ${show(a[i])}: missing in the replacement (its list ends at ${b.length - 1})`); }
                 else if (!same(a[i], b[i])) {
-                    const spelling = typeof a[i] === 'string' && typeof b[i] === 'string' && isSpellingFix(a[i], b[i]);
-                    (spelling ? result.renamed : result.problems).push(`${name}[${i}]: live ${show(a[i])}, replacement ${show(b[i])}`);
+                    const spelling = /_names/.test(name) && !LINK_SETTINGS[name] && typeof a[i] === 'string' && typeof b[i] === 'string' && isSpellingFix(a[i], b[i]);
+                    (spelling ? result.renamed : result.problems).push(`${name}[${i}]: live ${show(a[i])}, replacement ${show(b[i])}` + why(name));
                 }
             }
             for (let i = a.length; i < b.length; i++) { result.added.push(`${name}[${i}] ${show(b[i])}`); }
@@ -170,10 +195,10 @@ function compare(live, replacement) {
                         result.moved.push(`${name}.${key} = ${show(a[key])}: now outfiter_creature_props.${key}.${field} (same value)`);
                     } else {
                         result.problems.push(`${name}.${key} = ${show(a[key])}: missing in the replacement` +
-                            (field && props[key] ? ` (outfiter_creature_props.${key}.${field} is ${show(props[key][field])})` : ''));
+                            (field && props[key] ? ` (outfiter_creature_props.${key}.${field} is ${show(props[key][field])})` : '') + why(name));
                     }
                 } else if (!same(a[key], b[key])) {
-                    result.problems.push(`${name}.${key}: live ${show(a[key])}, replacement ${show(b[key])}`);
+                    result.problems.push(`${name}.${key}: live ${show(a[key])}, replacement ${show(b[key])}` + why(name));
                 }
             }
             for (const key of Object.keys(b)) {
@@ -231,7 +256,10 @@ function main(argv) {
             console.log(`\n  ${r.problems.length} PROBLEM(S) - would be lost, renumbered or changed by the replacement:`);
             r.problems.forEach((p) => console.log('    ' + p));
         } else {
-            console.log('\n  OK: every live item is in the replacement with the same ID and settings.');
+            console.log('\n  OK: every live item is in the replacement with the same ID and settings' +
+                (r.compared.some((n) => LINK_SETTINGS[n]) ? ', and the link settings are the same.' : '.'));
+            const missing = Object.keys(LINK_SETTINGS).filter((n) => !r.compared.includes(n));
+            if (missing.length) { console.log(`  (not in this file, so not compared: ${missing.join(', ')})`); }
         }
         if (r.renamed.length) {
             console.log(`\n  ${r.renamed.length} item(s) with the same ID but another name (share links keep working, but the`);
@@ -262,4 +290,4 @@ if (require.main === module) {
     process.exitCode = main(process.argv.slice(2));
 }
 
-module.exports = { extractLists, compare, replacementLists, literalValue, isSpellingFix, main };
+module.exports = { extractLists, compare, replacementLists, literalValue, isSpellingFix, main, LINK_SETTINGS };

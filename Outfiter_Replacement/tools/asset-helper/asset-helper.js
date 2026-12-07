@@ -1,5 +1,5 @@
 /*
- * Asset Helper (tools/asset-helper.html)
+ * Asset Helper (tools/asset-helper/index.html)
  * --------------------------------------
  * Prepares a new creature, mount or outfit for src/js/outfitter-new-assets.js:
  * reads the sprite sheet, guesses its layout, checks everything with the same
@@ -44,7 +44,7 @@
         EXISTING = [];
     }
     if (location.protocol === 'file:') {
-        showPageProblem('This page was opened directly from disk, so the preview and the collection check cannot work. Start a local server ("npm start") and open http://localhost:8080/tools/asset-helper.html, or use the page on the live website.');
+        showPageProblem('This page was opened directly from disk, so the preview and the collection check cannot work. Start a local server ("npm start") and open http://localhost:8080/tools/asset-helper/, or use the page on the live website.');
     }
 
     /** Copy of the published data with the new items already in src/js/outfitter-new-assets.js */

@@ -196,5 +196,6 @@ server.on('error', (err) => {
 
 server.listen(PORT, () => {
     console.log('Outfitter running at http://localhost:' + PORT + '/  (press Ctrl+C to stop)');
-    console.log('  wiki-like test page: http://localhost:' + PORT + '/tests/harness/fandom.html');
+    console.log('  wiki-like test page: http://localhost:' + PORT + '/wiki/Outfitter');
+    console.log('  Asset Helper:        http://localhost:' + PORT + '/tools/asset-helper/');
 });

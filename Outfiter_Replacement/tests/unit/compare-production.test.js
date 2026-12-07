@@ -96,3 +96,28 @@ test('exit codes: 1 when something would be lost, 2 when the file is not usable'
     const json = run([tempFile(data), '--json']);
     assert.strictEqual(JSON.parse(json.out)[0].problems.length, 1);
 });
+
+test('link settings: other defaults, option names or colours are problems, never "corrected names"', () => {
+    const { lists: repl } = replacementLists(ROOT);
+    assert.strictEqual(repl.outfiter_def.facing, 2);
+    assert.strictEqual(repl.outfiter_opt_names.creature, 'cr');
+    const originalFile = path.join(ROOT, '..', 'js', 'outfitter.js'); // the original, when this folder is in its repository
+    if (fs.existsSync(originalFile)) {
+        const original = extractLists(fs.readFileSync(originalFile, 'utf8'));
+        assert.deepStrictEqual(compare(original, repl).problems, [], 'the original GitHub Outfitter has the same link settings');
+    }
+
+    const colours = repl.outfiter_color_t.map((c, i) => (i === 20 ? [c[0], c[1], c[2] + 1] : c));
+    const live = {
+        outfiter_def: Object.assign({}, repl.outfiter_def, { facing: 1, soft: true }),
+        outfiter_opt_names: Object.assign({}, repl.outfiter_opt_names, { mount: 'mo' }),
+        outfiter_color_t: colours
+    };
+    const r = compare(live, repl);
+    assert.deepStrictEqual(r.renamed, []);
+    assert.strictEqual(r.problems.length, 4);
+    assert.match(r.problems[0], /^outfiter_def\.facing: live 1, replacement 2 - links that leave out this option show something else$/);
+    assert.match(r.problems.join('\n'), /outfiter_opt_names\.mount: live "mo", replacement "m"/);
+    assert.match(r.problems.join('\n'), /outfiter_color_t\[20\]: .* links with this colour number show another colour/);
+    assert.strictEqual(run([tempFile('var outfiter_def = ' + JSON.stringify(live.outfiter_def) + ';')]).code, 1);
+});
