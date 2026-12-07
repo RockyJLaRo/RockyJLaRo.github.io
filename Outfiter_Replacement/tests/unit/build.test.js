@@ -133,7 +133,7 @@ test('the old-format item lists (for Template.js) read back to the same data', (
         assert.deepStrictEqual(new Function('return ' + toJs(value))(), value);
     }
     const out = execFileSync(process.execPath, ['-e', "process.stdout.write(require('./scripts/build').templateData())"], { cwd: ROOT, encoding: 'utf8' });
-    const data = new Function('var ' + out.replace(/\/\*[\s\S]*?\*\//, '').trim().replace(/,\s*$/, '') + '; return { outfiter_mount_names: outfiter_mount_names, outfiter_creature_names: outfiter_creature_names };')();
+    const data = new Function(out + '; return { outfiter_mount_names: outfiter_mount_names, outfiter_creature_names: outfiter_creature_names };')();
     assert.ok(data.outfiter_mount_names.length > 200);
     assert.ok(data.outfiter_creature_names.includes("Banner's_Nemesis"));
 });

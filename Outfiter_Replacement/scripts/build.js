@@ -53,17 +53,17 @@ function templateData() {
         ' *',
         ' * The lists of src/js/outfitter-assets.js with the items of',
         ' * src/js/outfitter-new-assets.js already added, written as the variables of the',
-        ' * old MediaWiki:Outfiter.js ("outfiter_mount_names = [...],"). The template',
+        ' * old MediaWiki:Outfiter.js ("var outfiter_mount_names = [...], ..."). The template',
         ' * script MediaWiki:Outfiter/Template.js (which draws {{Outfitter}} images on',
         ' * articles) keeps its own copy of these lists: compare them after adding items,',
         ' * e.g. with "npm run compare:production -- <saved Template.js>".',
         ' */'
     ];
-    Object.keys(A).forEach(function (key) {
-        lines.push(key + ' = ' + toJs(A[key]) + ',');
-        lines.push('');
-    });
-    return lines.join('\n');
+    lines.push('var');
+    lines.push(Object.keys(A).map(function (key) {
+        return '    ' + key + ' = ' + toJs(A[key]).replace(/\n/g, '\n    ');
+    }).join(',\n\n') + ';');
+    return lines.join('\n') + '\n';
 }
 
 /** A value as JavaScript source in the style of the old wiki script ('single quotes'). */
