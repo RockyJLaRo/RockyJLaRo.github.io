@@ -42,3 +42,48 @@ jobs:
           name: playwright-report
           path: playwright-report/
           retention-days: 14
+
+  # The TibiaWiki version in Outfiter_Replacement/ (where new items are added): the
+  # same kind of checks, plus the build, the wiki-like page, the changeover from the
+  # old wiki script, the update page and the pixel comparison with the page above.
+  replacement:
+    name: Outfiter_Replacement
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: Outfiter_Replacement
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: Outfiter_Replacement/package-lock.json
+
+      - name: Install test tools
+        run: npm ci
+
+      - name: Check sprite files and asset list
+        run: npm run validate
+
+      - name: Check that it builds
+        run: npm run build:check
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Install browser for end-to-end tests
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests (desktop and phone)
+        run: npm run test:e2e
+
+      - name: Keep the test report when something fails
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-replacement
+          path: Outfiter_Replacement/playwright-report/
+          retention-days: 14

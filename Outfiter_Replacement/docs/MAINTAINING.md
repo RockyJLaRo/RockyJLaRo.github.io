@@ -449,6 +449,10 @@ Copy the quotes and commas of the neighbouring lines exactly, then run
 | `npm run compare:production -- <file>` | Compares a saved live `MediaWiki:Outfiter.js` / `Template.js` with this version (e.g. `tests/legacy/MediaWiki-Outfiter.js`). |
 | `npm run wiki:sprites -- check` | Checks the sprite pages on TibiaWiki (read-only); `upload` creates missing ones with a bot password (dry run unless `--write`). |
 
+The same checks and tests run on GitHub for every push and pull request (job
+`Outfiter_Replacement` in `.github/workflows/checks.yml`); a red cross next to a commit
+means one failed - the job's log names it.
+
 The browser tests also run with other jQuery versions:
 `OUTFITTER_JQUERY_FILE=/path/to/jquery.min.js npm run test:e2e`.
 

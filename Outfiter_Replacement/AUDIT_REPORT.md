@@ -72,14 +72,14 @@ Contents:
 | Tools | `tools/asset-helper.html` + `.js`, `add-asset.js`, `validate-assets.js`, `sprite-file.js`, `serve.js` | |
 | Tests | `tests/unit/` (35 tests), `tests/e2e/` (118 tests), `playwright.config.js` | |
 | Docs | `README.md`, `docs/MAINTAINING.md` | Accurate for the GitHub page |
-| CI | `.github/workflows/checks.yml` | Node 22, `npm ci`, validate, unit, Playwright; actions `checkout`, `setup-node`, `upload-artifact` at `@v4` |
+| CI | `.github/workflows/checks.yml` | Node 22, `npm ci`, validate, unit, Playwright; actions `checkout`, `setup-node`, `upload-artifact` at `@v4`. Failed on every push since GitHub's runner moved to Ubuntu 26.04 (section 12) |
 | Other | `Vocab.txt`, `.nojekyll` | `Vocab.txt` is unrelated to the Outfitter |
 
 ## 3. Dependencies
 
 | | Original | Replacement |
 | --- | --- | --- |
-| `@playwright/test` (dev) | 1.56.1 (latest is 1.65.2) | 1.65.2 |
+| `@playwright/test` (dev) | 1.56.1 (latest is 1.65.2; updated to 1.65.2 on 8 December, section 12) | 1.65.2 |
 | `acorn` (dev) | - | 8.19.0 (latest): ES5 check of the build, parsing of the live script |
 | `jquery` | vendored 3.7.0 file | 3.8.0 (latest 3.x) from npm, copied to `vendor/` by the build (standalone page only) |
 | Node.js (`engines`) | >= 18 (end-of-life since April 2025) | >= 22 (20 is end-of-life since April 2026; the CI already uses 22) |
@@ -353,15 +353,26 @@ The browser tests (`tests/e2e/`):
 | `MediaWiki:Outfiter/Template.js` | not sent, not changed | `{{Outfitter}}` images on a few articles look as before |
 | `npm run wiki:sprites` against the real MediaWiki API (only against a local imitation) | not allowed / refused here | Optional tool; the browser tool replaces it |
 
-## 12. Suggestions for the original (not done)
+## 12. Changes to the original, and suggestions
 
-The original was not changed, as asked. Small improvements it could take over from
-the replacement if wanted: Playwright 1.65.2 and Node >= 22 in `package.json`;
-jQuery 3.8.0 instead of the vendored `js/vendor/jquery-3.7.0.min.js`;
-`.eq()` instead of `:eq()` (`js/outfitter.js:3127`); the in-page message instead of
-`alert()` (`js/outfitter.js:3140`); scoping `.list_el:hover` under `.outfiter`
-(`css/outfitter.css:269, 1129`); a look at the `Vampiric_Essence` frame counts. The
-replacement's tests are not in `.github/workflows/checks.yml` (to keep the original's
-files untouched); to run them on GitHub, add a job that runs `npm ci`,
-`npx playwright install --with-deps chromium` and `npm test` in
-`Outfiter_Replacement/`.
+The original Outfitter (its code, data and pages) was not changed. Two changes to the
+repository's tooling were made at the maintainer's request (8 December 2026), after
+the GitHub check had failed on every push, on `main` too:
+
+- **`@playwright/test` 1.56.1 -> 1.65.2** in the root `package.json` /
+  `package-lock.json`. GitHub's `ubuntu-latest` runner is now Ubuntu 26.04, and
+  Playwright 1.56.1 refused to install its browser there ("Playwright does not support
+  chromium on ubuntu26.04-x64"); 1.65.2 supports it. With 1.65.2 the original still
+  passes everything: validation 0 errors, 35/35 unit tests, 118/118 browser tests
+  (checked in a copy before changing the repository).
+- **`.github/workflows/checks.yml`** has a second job, `Outfiter_Replacement`, which
+  runs this folder's checks and tests on every push (validation, build check, unit and
+  browser tests). A broken block or sprite file added on the GitHub website then shows
+  as a red cross.
+
+Small improvements the original could take over from the replacement if wanted:
+Node >= 22 in `package.json`; jQuery 3.8.0 instead of the vendored
+`js/vendor/jquery-3.7.0.min.js`; `.eq()` instead of `:eq()` (`js/outfitter.js:3127`);
+the in-page message instead of `alert()` (`js/outfitter.js:3140`); scoping
+`.list_el:hover` under `.outfiter` (`css/outfitter.css:269, 1129`); a look at the
+`Vampiric_Essence` frame counts.
