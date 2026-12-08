@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TibiaWiki Outfitter</title>
+    <meta name="description" content="Preview, colour and download Tibia outfits, mounts and creatures.">
+    <!-- no favicon yet: an empty one stops browsers from requesting /favicon.ico -->
+    <link rel="icon" href="data:,">
+
+    <!-- The standalone (GitHub-style) page. Header and footer: src/site/page.css.
+         The Outfitter's stylesheet and script are MediaWiki:Outfiter.css and
+         MediaWiki:Outfiter.js, built here from src/ (see src/site/standalone.js). -->
+    <link rel="stylesheet" href="src/site/page.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>TibiaWiki Outfitter</h1>
+        <p>Developed &amp; Maintained by RockyJLaRo</p>
+    </header>
+
+    <main>
+        <div id="outfiter_container">
+            <noscript>The Outfitter needs JavaScript. Please enable it in your browser.</noscript>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; <span id="copyright-year"></span> RockyJLaRo. All rights reserved.</p>
+        <p>Tibia is a trademark of <a href="https://cipsoft.com/" target="_blank" rel="noopener noreferrer">CipSoft
+                GmbH</a>.</p>
+    </footer>
+
+    <script>
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+    </script>
+
+    <!-- jQuery (on the wiki: MediaWiki's own copy), then the build and the loader:
+         they make MediaWiki:Outfiter.css / .js from the files in src/ - exactly as
+         for the wiki - and start it. Away from the wiki the sprite sheets are read
+         from base64/<Folder>/<Name>.txt next to this page. -->
+    <script src="vendor/jquery.min.js"></script>
+    <script src="scripts/lib/bundle-core.js"></script>
+    <script src="src/site/standalone.js"></script>
+
+</body>
+
+</html>

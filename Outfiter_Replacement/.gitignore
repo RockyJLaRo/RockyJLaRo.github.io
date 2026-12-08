@@ -1,0 +1,11 @@
+# installed by "npm install" / "npm ci"
+node_modules/
+# Playwright results and reports
+test-results/
+playwright-report/
+blob-report/
+# local secrets for scripts/wiki-sprites.js (never commit)
+.env
+.wiki-credentials.json
+# made by "npm run build" (the update page tools/wiki-update/ makes the same files in the browser)
+dist/

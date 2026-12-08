@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update the Outfitter on TibiaWiki</title>
+    <meta name="description" content="The pages to copy into TibiaWiki to update the Outfitter.">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../asset-helper/asset-helper.css">
+    <link rel="stylesheet" href="wiki-update.css">
+</head>
+
+<body>
+    <header>
+        <h1>Update the Outfitter on TibiaWiki</h1>
+        <p>Everything to copy into TibiaWiki, made just now from the files on this website.</p>
+    </header>
+
+    <main>
+        <p class="banner">
+            <strong>This page changes nothing on TibiaWiki by itself.</strong>
+            It makes each wiki page from the Outfitter's files on this website (the <code>src/</code> folder) as they are
+            right now, so a creature, mount or outfit added a minute ago is included. You copy each page into TibiaWiki.
+            <a href="https://github.com/RockyJLaRo/RockyJLaRo.github.io/blob/main/Outfiter_Replacement/INSTALLATION.md">Full guide</a>
+        </p>
+        <p id="status" class="hint" aria-live="polite">Making the pages...</p>
+        <div id="page-problems" class="problems" role="alert" hidden></div>
+
+        <section aria-labelledby="h-files" id="files-section" hidden>
+            <h2 id="h-files">1. Replace the Outfitter (two pages, both at once)</h2>
+            <p class="hint">For each page: press <strong>Copy</strong>, open the page on TibiaWiki, select everything in
+                the edit box (Ctrl+A), paste (Ctrl+V) and save. The order does not matter. Fandom checks script changes
+                before readers get them (Special:JSPages); until then readers keep the old Outfitter, which keeps its
+                look with the new stylesheet.</p>
+            <div class="wiki-pages" id="file-pages"></div>
+        </section>
+
+        <section aria-labelledby="h-templates" id="templates-section" hidden>
+            <h2 id="h-templates">2. Replace the link templates</h2>
+            <p class="hint">They turn a name into a link to the Outfitter (e.g. <code>{{MountLink|Donkey (Mount)}}</code>)
+                and list every item, so replace them whenever items were added. Same steps as above;
+                Template:CreatureLink is a new page the first time.</p>
+            <div class="wiki-pages" id="template-pages"></div>
+        </section>
+
+        <section aria-labelledby="h-sprites" id="sprites-section" hidden>
+            <h2 id="h-sprites">3. Sprite pages</h2>
+            <p class="hint">Every outfit, mount and creature reads its picture from a page
+                <code>Outfiter:&lt;Folder&gt;/&lt;Name&gt;</code> on TibiaWiki. <span id="sprite-count"></span>
+                A new item needs its page before readers can see it (until then it shows "could not be loaded").</p>
+
+            <h3>Many pages at once: the sprite page tool</h3>
+            <ol class="steps">
+                <li>Press <button type="button" id="copy-tool">Copy the sprite page tool</button>
+                    <span class="copy-result hint" id="copy-tool-result" aria-live="polite"></span></li>
+                <li>Open any page of TibiaWiki while you are logged in, and open the browser console
+                    (F12, then the <strong>Console</strong> tab).</li>
+                <li>Paste and press Enter. (Chrome may ask you to type <code>allow pasting</code> first.)</li>
+            </ol>
+            <p class="hint">The tool first checks which sprite pages are missing on TibiaWiki and lists them in the
+                console. Only if you confirm, it creates the missing ones, one every 2 seconds, with the text of the
+                files on this website. It never changes a page that already exists. Reload the tab to stop it.
+                The pages are created under your account (with a bot account they stay out of Recent Changes).</p>
+
+            <h3>A few pages by hand</h3>
+            <p class="hint">Press <strong>Copy text</strong>, then the page name to create it on TibiaWiki, paste and
+                save. The list starts with the items in <code>src/js/outfitter-new-assets.js</code>; search for any other.</p>
+            <label class="search">Search <input type="search" id="sprite-search" placeholder="name, e.g. Rat"></label>
+            <ul class="sprite-list" id="sprite-list"></ul>
+        </section>
+
+        <section aria-labelledby="h-check" id="check-section" hidden>
+            <h2 id="h-check">4. Check</h2>
+            <p class="hint">Once Fandom has approved the script, open <a href="https://tibia.fandom.com/wiki/Outfiter">Outfiter</a>,
+                reload with Ctrl+F5, open the console (F12) and type <code>TibiaOutfitter.build</code>. It must show
+                <code id="build-id"></code>. Then click through a few outfits, mounts and creatures.</p>
+        </section>
+    </main>
+
+    <script src="../../scripts/lib/bundle-core.js"></script>
+    <script src="wiki-update.js"></script>
+</body>
+
+</html>
